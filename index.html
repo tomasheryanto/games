@@ -415,197 +415,220 @@ return Math.floor(Math.random() * (max - min + 1)) + min;
 function pickRandom(arr) {
 return arr[Math.floor(Math.random() * arr.length)];
 }
-function renderFruitIcons(icon, count, crossedCount) {
-crossedCount = crossedCount || 0;
-if (count > 15) {
-return '' + icon + ' × ' + count + '';
-}
-let html = '';
-for (let i = 0; i < count; i++) {
-const isCrossed = i >= (count - crossedCount);
-const cls = isCrossed ? 'fruit-icon crossed' : 'fruit-icon';
-html += '' + icon + '';
-}
-return html;
-}
-function buildVerticalCard(topNum, bottomNum, symbol) {
-return (
-'' +
-'' +
-'' +
-'' +
-'' + topNum + '' +
-'' + bottomNum + '' +
-'' +
-'' +
-'' + symbol + '' +
-'' +
-'?' +
-''
-);
-}
-function formatTime(sec) {
-const m = Math.floor(sec / 60);
-const s = sec % 60;
-return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
-}
-function startGame() {
-initAudio();
-loadIndonesianVoice();
-playClickSound();
-score = 0;
-currentQuestionIndex = 1;
-firstTryCorrectCount = 0;
-totalClicks = 0;
-correctAnswersTotal = 0;
-streak = 0;
-document.getElementById('score').textContent = '0';
-document.getElementById('comboBadge').classList.add('hidden');
-document.getElementById('startScreen').classList.add('hidden');
-document.getElementById('resultScreen').classList.add('hidden');
-document.getElementById('playScreen').classList.remove('hidden');
-document.getElementById('scorePill').classList.remove('hidden');
-document.getElementById('homeBtn').classList.remove('hidden');
-if (countdownInterval) clearInterval(countdownInterval);
-const timerPill = document.getElementById('timerPill');
-if (timerDuration > 0) {
-timeLeft = timerDuration;
-timerPill.classList.remove('hidden', 'urgent');
-document.getElementById('timerDisplay').textContent = formatTime(timeLeft);
-countdownInterval = setInterval(function() {
-timeLeft--;
-document.getElementById('timerDisplay').textContent = formatTime(Math.max(0, timeLeft));
-if (timeLeft <= 10) {
-timerPill.classList.add('urgent');
-}
-if (timeLeft <= 0) {
-clearInterval(countdownInterval);
-endGame('Waktu Habis! ⏰');
-}
-}, 1000);
-} else {
-timerPill.classList.add('hidden');
-}
-generateQuestion();
-}
-function endGame(reasonTitle) {
-if (autoNextTimeout) clearTimeout(autoNextTimeout);
-if (countdownInterval) clearInterval(countdownInterval);
-if (score > highScore) {
-highScore = score;
-localStorage.setItem('mathFruitHighScore', highScore);
-document.getElementById('highScoreDisplay').textContent = highScore;
-}
-const finalGrade = Math.round((firstTryCorrectCount / totalQuestions) * 100);
-const accuracy = totalClicks > 0 ? Math.round((correctAnswersTotal / totalClicks) * 100) : 0;
-document.getElementById('playScreen').classList.add('hidden');
-document.getElementById('timerPill').classList.add('hidden');
-document.getElementById('resultScreen').classList.remove('hidden');
-document.getElementById('resultTitle').textContent = reasonTitle || 'Petualangan Selesai! 🎉';
-document.getElementById('resultTrophy').textContent = finalGrade >= 80 ? '🏆' : (finalGrade >= 60 ? '🥇' : '⭐');
-document.getElementById('gradeBanner').textContent = 'Nilai: ' + finalGrade + ' (Benar ' + firstTryCorrectCount + ' dari ' + totalQuestions + ' Soal)';
-document.getElementById('finalCorrect').textContent = firstTryCorrectCount + ' / ' + totalQuestions;
-document.getElementById('finalScore').textContent = score;
-document.getElementById('finalAccuracy').textContent = accuracy + '%';
-playWinSound();
-speakText('Selesai! Kamu menjawab benar ' + firstTryCorrectCount + ' dari ' + totalQuestions + ' soal. Nilai kamu ' + finalGrade);
-}
-function backToMenu() {
-if (autoNextTimeout) clearTimeout(autoNextTimeout);
-if (countdownInterval) clearInterval(countdownInterval);
-if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-playClickSound();
-document.getElementById('playScreen').classList.add('hidden');
-document.getElementById('resultScreen').classList.add('hidden');
-document.getElementById('timerPill').classList.add('hidden');
-document.getElementById('scorePill').classList.add('hidden');
-document.getElementById('homeBtn').classList.add('hidden');
-document.getElementById('startScreen').classList.remove('hidden');
-}
-function generateQuestion() {
-isAnswered = false;
-hadWrongOnCurrent = false;
-const progressPct = ((currentQuestionIndex - 1) / totalQuestions) * 100;
-document.getElementById('progressFill').style.width = progressPct + '%';
-const ops = ['+', '-', '×', '÷', 'V+', 'V-'];
-const op = selectedMode === 'ALL' ? pickRandom(ops) : selectedMode;
-const fruit = pickRandom(fruits);
-const char1 = pickRandom(characters);
-const char2 = pickRandom(characters.filter(function(c) { return c !== char1; }));
-let a, b, answer, storyText, spokenText, visualHTML, hintText;
-const isVertical = (op === 'V+' || op === 'V-');
-if (op === '+') {
-const max = difficulty === 'easy' ? 8 : (difficulty === 'medium' ? 15 : 30);
-a = randInt(1, max);
-b = randInt(1, max);
-answer = a + b;
-storyText = char1 + ' memetik ' + a + ' ' + fruit.name + ' di kebun, lalu ' + char2 + ' memberinya ' + b + ' ' + fruit.name + ' lagi. Berapa jumlah semua ' + fruit.name + ' ' + char1 + ' sekarang?';
-spokenText = storyText;
-visualHTML = '' + renderFruitIcons(fruit.icon, a, 0) + '+' + renderFruitIcons(fruit.icon, b, 0) + '';
-hintText = a + ' + ' + b + ' = ?';
-} else if (op === '-') {
-const max = difficulty === 'easy' ? 10 : (difficulty === 'medium' ? 20 : 40);
-a = randInt(4, max);
-b = randInt(1, a - 1);
-answer = a - b;
-storyText = char1 + ' punya ' + a + ' ' + fruit.name + ' segar di keranjang. Lalu ' + b + ' ' + fruit.name + ' dimakan bersama ' + char2 + '. Berapa sisa ' + fruit.name + ' ' + char1 + '?';
-spokenText = storyText;
-visualHTML = '' + renderFruitIcons(fruit.icon, a, b) + '-' + renderFruitIcons(fruit.icon, b, 0) + '';
-hintText = a + ' - ' + b + ' = ?';
-} else if (op === '×') {
-const maxA = difficulty === 'easy' ? 4 : (difficulty === 'medium' ? 6 : 9);
-const maxB = difficulty === 'easy' ? 3 : (difficulty === 'medium' ? 5 : 8);
-a = randInt(2, maxA);
-b = randInt(2, maxB);
-answer = a * b;
-storyText = 'Ada ' + a + ' piring di atas meja. Setiap piring berisi ' + b + ' ' + fruit.name + '. Berapa total semua ' + fruit.name + ' di meja?';
-spokenText = storyText;
-let groups = '';
-for (let i = 0; i < Math.min(a, 6); i++) {
-groups += '' + renderFruitIcons(fruit.icon, b, 0) + '';
-}
-visualHTML = groups;
-hintText = a + ' kelompok × ' + b + ' buah = ?';
-} else if (op === '÷') {
-const maxB = difficulty === 'easy' ? 3 : (difficulty === 'medium' ? 5 : 8);
-const maxAns = difficulty === 'easy' ? 4 : (difficulty === 'medium' ? 6 : 9);
-b = randInt(2, maxB);
-answer = randInt(2, maxAns);
-a = b * answer;
-storyText = char1 + ' memiliki ' + a + ' ' + fruit.name + ' dan ingin membaginya sama rata ke dalam ' + b + ' keranjang. Berapa ' + fruit.name + ' di setiap keranjang?';
-spokenText = storyText;
-visualHTML = '' + renderFruitIcons(fruit.icon, a, 0) + '÷🧺 ' + b + ' Keranjang';
-hintText = a + ' ÷ ' + b + ' = ?';
-} else if (op === 'V+') {
-if (difficulty === 'easy') {
-a = randInt(11, 44);
-b = randInt(11, 44);
-} else if (difficulty === 'medium') {
-const pair = pickRandom(worksheetAddSamples);
-a = pair[0];
-b = pair[1];
-} else {
-a = randInt(125, 489);
-b = randInt(118, 495);
-}
-answer = a + b;
-storyText = 'Hitung Penjumlahan Bersusun berikut! Jumlahkan dari angka satuan di sebelah kanan dulu.';
-spokenText = 'Berapakah hasil penjumlahan bersusun ' + a + ' ditambah ' + b + '?';
-visualHTML = buildVerticalCard(a, b, '+');
-hintText = 'Kotak biru putus-putus bisa diisi angka simpanan';
-} else {
-if (difficulty === 'easy') {
-a = randInt(25, 89);
-b = randInt(11, a - 5);
-} else if (difficulty === 'medium') {
-a = randInt(41, 95);
-b = randInt(16, a - 12);
-} else {
-a = randInt(250, 890);
-b = randInt(125, a - 55);
-}
-answer = a - b;
-storyText = 'Hitung Pengurangan Bersusun berikut! Kurangkan dari angka satuan di sebelah kanan dulu.';
+    function renderFruitIcons(icon, count, crossedCount) {
+      crossedCount = crossedCount || 0;
+      if (count > 15) {
+        return '<span style="font-family:Fredoka,sans-serif;font-size:1.3rem;">' + icon + ' × ' + count + '</span>';
+      }
+      let html = '';
+      for (let i = 0; i < count; i++) {
+        const isCrossed = i >= (count - crossedCount);
+        const cls = isCrossed ? 'fruit-icon crossed' : 'fruit-icon';
+        html += '<span class="' + cls + '">' + icon + '</span>';
+      }
+      return html;
+    }
+
+    function buildVerticalCard(topNum, bottomNum, symbol) {
+      return (
+        '<div class="vertical-math-card">' +
+          '<div class="carry-row">' +
+            '<input type="text" maxlength="1" class="carry-box" placeholder="·">' +
+          '</div>' +
+          '<div class="v-row">' + topNum + '</div>' +
+          '<div class="v-row">' + bottomNum + '</div>' +
+          '<div class="v-line-wrap">' +
+            '<div class="v-line"></div>' +
+            '<div class="v-op">' + symbol + '</div>' +
+          '</div>' +
+          '<div class="v-qmark">?</div>' +
+        '</div>'
+      );
+    }
+
+    function formatTime(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function startGame() {
+      initAudio();
+      loadIndonesianVoice();
+      playClickSound();
+
+      score = 0;
+      currentQuestionIndex = 1;
+      firstTryCorrectCount = 0;
+      totalClicks = 0;
+      correctAnswersTotal = 0;
+      streak = 0;
+
+      document.getElementById('score').textContent = '0';
+      document.getElementById('comboBadge').classList.add('hidden');
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('playScreen').classList.remove('hidden');
+      document.getElementById('scorePill').classList.remove('hidden');
+      document.getElementById('homeBtn').classList.remove('hidden');
+
+      if (countdownInterval) clearInterval(countdownInterval);
+      const timerPill = document.getElementById('timerPill');
+
+      if (timerDuration > 0) {
+        timeLeft = timerDuration;
+        timerPill.classList.remove('hidden', 'urgent');
+        document.getElementById('timerDisplay').textContent = formatTime(timeLeft);
+
+        countdownInterval = setInterval(function() {
+          timeLeft--;
+          document.getElementById('timerDisplay').textContent = formatTime(Math.max(0, timeLeft));
+          if (timeLeft <= 10) {
+            timerPill.classList.add('urgent');
+          }
+          if (timeLeft <= 0) {
+            clearInterval(countdownInterval);
+            endGame('Waktu Habis! ⏰');
+          }
+        }, 1000);
+      } else {
+        timerPill.classList.add('hidden');
+      }
+
+      generateQuestion();
+    }
+
+    function endGame(reasonTitle) {
+      if (autoNextTimeout) clearTimeout(autoNextTimeout);
+      if (countdownInterval) clearInterval(countdownInterval);
+
+      if (score > highScore) {
+        highScore = score;
+        localStorage.setItem('mathFruitHighScore', highScore);
+        document.getElementById('highScoreDisplay').textContent = highScore;
+      }
+
+      const finalGrade = Math.round((firstTryCorrectCount / totalQuestions) * 100);
+      const accuracy = totalClicks > 0 ? Math.round((correctAnswersTotal / totalClicks) * 100) : 0;
+
+      document.getElementById('playScreen').classList.add('hidden');
+      document.getElementById('timerPill').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      document.getElementById('resultTitle').textContent = reasonTitle || 'Petualangan Selesai! 🎉';
+      document.getElementById('resultTrophy').textContent = finalGrade >= 80 ? '🏆' : (finalGrade >= 60 ? '🥇' : '⭐');
+      document.getElementById('gradeBanner').textContent = 'Nilai: ' + finalGrade + ' (Benar ' + firstTryCorrectCount + ' dari ' + totalQuestions + ' Soal)';
+      document.getElementById('finalCorrect').textContent = firstTryCorrectCount + ' / ' + totalQuestions;
+      document.getElementById('finalScore').textContent = score;
+      document.getElementById('finalAccuracy').textContent = accuracy + '%';
+
+      playWinSound();
+      speakText('Selesai! Kamu menjawab benar ' + firstTryCorrectCount + ' dari ' + totalQuestions + ' soal. Nilai kamu ' + finalGrade);
+    }
+
+    function backToMenu() {
+      if (autoNextTimeout) clearTimeout(autoNextTimeout);
+      if (countdownInterval) clearInterval(countdownInterval);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      playClickSound();
+
+      document.getElementById('playScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('timerPill').classList.add('hidden');
+      document.getElementById('scorePill').classList.add('hidden');
+      document.getElementById('homeBtn').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+
+    function generateQuestion() {
+      isAnswered = false;
+      hadWrongOnCurrent = false;
+
+      const progressPct = ((currentQuestionIndex - 1) / totalQuestions) * 100;
+      document.getElementById('progressFill').style.width = progressPct + '%';
+
+      const ops = ['+', '-', '×', '÷', 'V+', 'V-'];
+      const op = selectedMode === 'ALL' ? pickRandom(ops) : selectedMode;
+
+      const fruit = pickRandom(fruits);
+      const char1 = pickRandom(characters);
+      const char2 = pickRandom(characters.filter(function(c) { return c !== char1; }));
+
+      let a, b, answer, storyText, spokenText, visualHTML, hintText;
+      const isVertical = (op === 'V+' || op === 'V-');
+
+      if (op === '+') {
+        const max = difficulty === 'easy' ? 8 : (difficulty === 'medium' ? 15 : 30);
+        a = randInt(1, max);
+        b = randInt(1, max);
+        answer = a + b;
+        storyText = char1 + ' memetik <b>' + a + ' ' + fruit.name + '</b> di kebun, lalu ' + char2 + ' memberinya <b>' + b + ' ' + fruit.name + '</b> lagi. Berapa jumlah semua ' + fruit.name + ' ' + char1 + ' sekarang?';
+        spokenText = storyText;
+        visualHTML = '<div class="fruit-group">' + renderFruitIcons(fruit.icon, a, 0) + '</div><div class="math-operator">+</div><div class="fruit-group">' + renderFruitIcons(fruit.icon, b, 0) + '</div>';
+        hintText = a + ' + ' + b + ' = ?';
+      } else if (op === '-') {
+        const max = difficulty === 'easy' ? 10 : (difficulty === 'medium' ? 20 : 40);
+        a = randInt(4, max);
+        b = randInt(1, a - 1);
+        answer = a - b;
+        storyText = char1 + ' punya <b>' + a + ' ' + fruit.name + '</b> segar di keranjang. Lalu ' + b + ' ' + fruit.name + ' dimakan bersama ' + char2 + '. Berapa sisa ' + fruit.name + ' ' + char1 + '?';
+        spokenText = storyText;
+        visualHTML = '<div class="fruit-group">' + renderFruitIcons(fruit.icon, a, b) + '</div><div class="math-operator">-</div><div class="fruit-group">' + renderFruitIcons(fruit.icon, b, 0) + '</div>';
+        hintText = a + ' - ' + b + ' = ?';
+      } else if (op === '×') {
+        const maxA = difficulty === 'easy' ? 4 : (difficulty === 'medium' ? 6 : 9);
+        const maxB = difficulty === 'easy' ? 3 : (difficulty === 'medium' ? 5 : 8);
+        a = randInt(2, maxA);
+        b = randInt(2, maxB);
+        answer = a * b;
+        storyText = 'Ada <b>' + a + ' piring</b> di atas meja. Setiap piring berisi <b>' + b + ' ' + fruit.name + '</b>. Berapa total semua ' + fruit.name + ' di meja?';
+        spokenText = storyText;
+        let groups = '';
+        for (let i = 0; i < Math.min(a, 6); i++) {
+          groups += '<div class="fruit-group">' + renderFruitIcons(fruit.icon, b, 0) + '</div>';
+        }
+        visualHTML = groups;
+        hintText = a + ' kelompok × ' + b + ' buah = ?';
+      } else if (op === '÷') {
+        const maxB = difficulty === 'easy' ? 3 : (difficulty === 'medium' ? 5 : 8);
+        const maxAns = difficulty === 'easy' ? 4 : (difficulty === 'medium' ? 6 : 9);
+        b = randInt(2, maxB);
+        answer = randInt(2, maxAns);
+        a = b * answer;
+        storyText = char1 + ' memiliki <b>' + a + ' ' + fruit.name + '</b> dan ingin membaginya sama rata ke dalam <b>' + b + ' keranjang</b>. Berapa ' + fruit.name + ' di setiap keranjang?';
+        spokenText = storyText;
+        visualHTML = '<div class="fruit-group">' + renderFruitIcons(fruit.icon, a, 0) + '</div><div class="math-operator">÷</div><div class="fruit-group" style="font-family:Fredoka,sans-serif;font-size:1.05rem;color:#0284c7;">🧺 ' + b + ' Keranjang</div>';
+        hintText = a + ' ÷ ' + b + ' = ?';
+      } else if (op === 'V+') {
+        if (difficulty === 'easy') {
+          a = randInt(11, 44);
+          b = randInt(11, 44);
+        } else if (difficulty === 'medium') {
+          const pair = pickRandom(worksheetAddSamples);
+          a = pair[0];
+          b = pair[1];
+        } else {
+          a = randInt(125, 489);
+          b = randInt(118, 495);
+        }
+        answer = a + b;
+        storyText = 'Hitung <b>Penjumlahan Bersusun</b> berikut! Jumlahkan dari angka satuan di sebelah kanan dulu.';
+        spokenText = 'Berapakah hasil penjumlahan bersusun ' + a + ' ditambah ' + b + '?';
+        visualHTML = buildVerticalCard(a, b, '+');
+        hintText = 'Kotak biru putus-putus bisa diisi angka simpanan';
+      } else {
+        if (difficulty === 'easy') {
+          a = randInt(25, 89);
+          b = randInt(11, a - 5);
+        } else if (difficulty === 'medium') {
+          a = randInt(41, 95);
+          b = randInt(16, a - 12);
+        } else {
+          a = randInt(250, 890);
+          b = randInt(125, a - 55);
+        }
+        answer = a - b;
+        storyText = 'Hitung <b>Pengurangan Bersusun</b> berikut! Kurangkan dari angka satuan di sebelah kanan dulu.';
 spokenText = 'Berapakah hasil pengurangan bersusun ' + a + ' dikurangi ' + b + '?';
 visualHTML = buildVerticalCard(a, b, '-');
 hintText = 'Kotak biru putus-putus bisa untuk mencatat pinjaman';
