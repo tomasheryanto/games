@@ -3,8 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Petualangan Matematika Anak 🌟</title>
-  <link href="https://googleapis.com" rel="stylesheet">
+  <title>Petualangan Matematika Anak VS 🌟</title>
+    <script>
+    document.write('<link href="https://fonts.googleapis' + '.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@700;800&display=swap" rel="stylesheet">');
+    document.write('<script src="https://unpkg' + '.com/peerjs@1.5.4/dist/peerjs.min.js"><\/script>');
+  </script>
+
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
@@ -46,7 +50,7 @@
     .avatar-row { display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
     .avatar-btn { font-size: 1.45rem; background: #fff; border: 2px solid #e2e8f0; border-radius: 50%; width: 40px; height: 40px; cursor: pointer; }
     .avatar-btn.selected { border-color: var(--primary); background: #ffe4e6; transform: scale(1.12); }
-    .sticker-bar-btn { font-family: 'Fredoka', sans-serif; font-size: 0.85rem; background: #fef3c7; color: #b45309; border: 2px solid #fcd34d; padding: 5px 14px; border-radius: 999px; cursor: pointer; }
+    .sticker-bar-btn { font-family: 'Fredoka', sans-serif; font-size: 0.83rem; background: #fef3c7; color: #b45309; border: 2px solid #fcd34d; padding: 5px 12px; border-radius: 999px; cursor: pointer; }
 
     .menu-section { text-align: left; background: #f8fafc; padding: 10px 12px; border-radius: 16px; border: 2px solid #e2e8f0; }
     .menu-label { font-family: 'Fredoka', sans-serif; font-size: 0.88rem; color: var(--text-dark); margin-bottom: 6px; display: block; }
@@ -57,10 +61,19 @@
     .chip-btn.selected-blue { background: var(--blue); color: white; border-color: var(--blue-shadow); box-shadow: 0 2px 0 var(--blue-shadow); }
     .chip-btn.selected-orange { background: var(--orange); color: white; border-color: var(--orange-shadow); box-shadow: 0 2px 0 var(--orange-shadow); }
 
-    .start-btn { font-family: 'Fredoka', sans-serif; font-size: 1.25rem; background: var(--primary); color: white; border: none; padding: 14px 28px; border-radius: 999px; box-shadow: 0 5px 0 var(--primary-shadow); cursor: pointer; width: 100%; }
+    .start-btn { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; background: var(--primary); color: white; border: none; padding: 13px 24px; border-radius: 999px; box-shadow: 0 5px 0 var(--primary-shadow); cursor: pointer; width: 100%; }
     .start-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--primary-shadow); }
+    .vs-btn { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; background: var(--purple); color: white; border: none; padding: 12px 18px; border-radius: 999px; box-shadow: 0 4px 0 var(--purple-shadow); cursor: pointer; width: 100%; }
 
-    .progress-wrap { width: 100%; background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-bottom: 12px; }
+    /* VS Box & Scoreboard */
+    .vs-panel { background: #f3e8ff; border: 2px dashed #a855f7; border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .vs-join-row { display: flex; gap: 6px; justify-content: center; }
+    .code-input { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; text-transform: uppercase; letter-spacing: 3px; width: 135px; padding: 7px 10px; border: 2px solid #c084fc; border-radius: 12px; text-align: center; outline: none; user-select: text; }
+    .join-btn { font-family: 'Fredoka', sans-serif; font-size: 0.92rem; background: #9333ea; color: white; border: none; padding: 7px 16px; border-radius: 12px; cursor: pointer; }
+    .room-code-big { font-family: 'Fredoka', sans-serif; font-size: 2.3rem; letter-spacing: 6px; color: #7e22ce; background: #faf5ff; border: 3px dashed #c084fc; padding: 10px 24px; border-radius: 18px; margin: 6px 0; }
+    .vs-live-bar { display: flex; justify-content: space-between; align-items: center; background: #f3e8ff; border: 2px solid #d8b4fe; border-radius: 14px; padding: 6px 12px; margin-bottom: 10px; font-family: 'Fredoka', sans-serif; font-size: 0.9rem; }
+
+    .progress-wrap { width: 100%; background: #e2e8f0; height: 10px; border-radius: 999px; overflow: hidden; margin-bottom: 10px; }
     .progress-fill { height: 100%; background: linear-gradient(90deg, #4ecdc4, #2ecc71); width: 0%; transition: width 0.3s ease; }
 
     .quest-box { background: #f8fafc; border: 3px dashed #cbd5e1; border-radius: 18px; padding: 12px; margin-bottom: 12px; text-align: center; }
@@ -87,30 +100,28 @@
     .v-op { font-size: 1.7rem; color: var(--primary); margin-left: 8px; line-height: 1; }
     .v-qmark { font-size: 1.9rem; color: #94a3b8; letter-spacing: 10px; padding-right: 12px; margin-top: 4px; }
 
-    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
-    .option-card { font-family: 'Fredoka', sans-serif; background: #ffffff; border: 3px solid #e2e8f0; box-shadow: 0 4px 0 #cbd5e1; border-radius: 16px; padding: 10px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
-    .option-number { font-size: 1.75rem; color: var(--text-dark); }
-    .option-fruits { font-size: 0.9rem; letter-spacing: 1px; min-height: 16px; }
-    .option-card.correct { background: #dcfce7; border-color: var(--success); box-shadow: 0 4px 0 var(--success-shadow); }
-    .option-card.wrong { background: #fee2e2; border-color: var(--danger); box-shadow: 0 4px 0 var(--danger-shadow); animation: shake 0.35s ease; }
-
-    .essay-box { display: none; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 12px; }
-    .essay-display { font-family: 'Fredoka', sans-serif; font-size: 2rem; text-align: center; width: 180px; height: 54px; line-height: 46px; border: 4px solid var(--secondary); border-radius: 16px; background: #f0fdfa; color: var(--text-dark); }
-    .keypad-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; width: 100%; max-width: 420px; }
-    .key-btn { font-family: 'Fredoka', sans-serif; font-size: 1.25rem; padding: 10px 0; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; box-shadow: 0 3px 0 #cbd5e1; cursor: pointer; }
-    .key-btn:active { transform: translateY(2px); }
+.options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+.option-card { font-family: 'Fredoka', sans-serif; background: #ffffff; border: 3px solid #e2e8f0; box-shadow: 0 4px 0 #cbd5e1; border-radius: 16px; padding: 10px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
+.option-number { font-size: 1.65rem; color: var(--text-dark); }
+.option-fruits { font-size: 0.9rem; letter-spacing: 1px; min-height: 16px; }
+.option-card.correct { background: #dcfce7; border-color: var(--success); box-shadow: 0 4px 0 var(--success-shadow); }
+.option-card.wrong { background: #fee2e2; border-color: var(--danger); box-shadow: 0 4px 0 var(--danger-shadow); animation: shake 0.35s ease; }
+.essay-box { display: none; flex-direction: column; align-items: center; gap: 10px; margin-bottom: 12px; }
+.essay-display { font-family: 'Fredoka', sans-serif; font-size: 2rem; text-align: center; width: 180px; height: 54px; line-height: 46px; border: 4px solid var(--secondary); border-radius: 16px; background: #f0fdfa; color: var(--text-dark); }
+.keypad-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; width: 100%; max-width: 420px; }
+.key-btn { font-family: 'Fredoka', sans-serif; font-size: 1.25rem; padding: 10px 0; border-radius: 12px; border: 2px solid #cbd5e1; background: #fff; box-shadow: 0 3px 0 #cbd5e1; cursor: pointer; }
 .key-del { background: #fee2e2; border-color: #fca5a5; color: #b91c1c; }
 .key-ok { background: var(--secondary); border-color: var(--secondary-shadow); color: #fff; grid-column: span 2; }
-.feedback-area { min-height: 50px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.feedback-area { min-height: 48px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .feedback-message { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; padding: 10px 14px; border-radius: 14px; width: 100%; display: none; }
 .feedback-message.show-success { display: block; background: #dcfce7; color: #166534; border: 3px solid #86efac; }
 .feedback-message.show-error { display: block; background: #fee2e2; color: #991b1b; border: 3px solid #fca5a5; }
 .hint-btn { font-family: 'Fredoka', sans-serif; font-size: 0.9rem; background: #fef08a; color: #854d0e; border: 2px solid #eab308; padding: 6px 14px; border-radius: 999px; cursor: pointer; display: none; }
 .hint-box { background: #eff6ff; border: 2px solid #93c5fd; color: #1e40af; padding: 10px; border-radius: 14px; font-size: 0.95rem; font-weight: 700; width: 100%; display: none; }
-.result-screen, .sticker-screen { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.result-screen, .sticker-screen, .lobby-screen { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 .trophy-icon { font-size: 3.8rem; }
 .result-title { font-family: 'Fredoka', sans-serif; font-size: 1.55rem; color: var(--primary); }
-.grade-banner { background: #fef3c7; border: 3px solid #fcd34d; color: #92400e; font-family: 'Fredoka', sans-serif; font-size: 1.2rem; padding: 8px 18px; border-radius: 18px; }
+.grade-banner { background: #fef3c7; border: 3px solid #fcd34d; color: #92400e; font-family: 'Fredoka', sans-serif; font-size: 1.15rem; padding: 8px 16px; border-radius: 18px; }
 .result-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
 .result-card { background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 16px; padding: 10px 4px; }
 .result-card .val { font-family: 'Fredoka', sans-serif; font-size: 1.35rem; }
@@ -122,7 +133,7 @@
 .sticker-emoji { font-size: 2rem; }
 .sticker-item.locked .sticker-emoji { filter: grayscale(100%) opacity(0.25); }
 .sticker-name { font-size: 0.72rem; font-weight: 800; color: var(--text-muted); }
-.board-list { width: 100%; display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto; margin: 6px 0; }
+.board-list { width: 100%; display: flex; flex-direction: column; gap: 8px; max-height: 290px; overflow-y: auto; margin: 6px 0; }
 .board-row { display: flex; align-items: center; justify-content: space-between; background: #f8fafc; border: 2px solid #e2e8f0; border-radius: 14px; padding: 8px 12px; text-align: left; }
 .board-row.top-1 { background: #fef9c3; border-color: #facc15; }
 .board-row.top-2 { background: #f1f5f9; border-color: #94a3b8; }
@@ -135,7 +146,7 @@
 .board-right .b-grade { font-size: 1.05rem; color: var(--primary); }
 .board-right .b-pts { font-size: 0.78rem; color: #b45309; }
 @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
-    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
   </style>
 </head>
 <body>
@@ -163,7 +174,7 @@
           <button class="avatar-btn" data-av="🦖">🦖</button>
           <button class="avatar-btn" data-av="🦄">🦄</button>
         </div>
-        <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:center;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap; justify-content:center;">
           <button class="sticker-bar-btn" id="openStickersBtn">🏅 Stiker (<span id="stickerCountTag">0/12</span>)</button>
           <button class="sticker-bar-btn" id="openBoardBtn" style="background:#e0f2fe; color:#0369a1; border-color:#7dd3fc;">📊 Papan Skor (<span id="boardCountTag">0</span>)</button>
           <span class="sticker-bar-btn" style="cursor:default;">🏆 Rekor: <span id="highScoreDisplay">0</span></span>
@@ -179,6 +190,7 @@
         </div>
         <div class="chip-grid" id="menuOpGroup">
           <button class="chip-btn selected" data-op="ALL">🎲 Semua Acak</button>
+          <button class="chip-btn" data-op="CLOCK">🕒 Tebak Jam</button>
           <button class="chip-btn" data-op="+">➕ Tambah</button>
           <button class="chip-btn" data-op="-">➖ Kurang</button>
           <button class="chip-btn" data-op="×">✖️ Kali</button>
@@ -218,10 +230,35 @@
         </div>
       </div>
 
-      <button class="start-btn" id="startGameBtn">Mulai Bermain 🚀</button>
+      <button class="start-btn" id="startGameBtn">Mulai Main Sendiri 🚀</button>
+
+      <div class="vs-panel">
+        <span class="menu-label" style="text-align:center;color:#6b21a8;margin-bottom:2px;">⚔️ Mode Duel VS 2 Pemain (2 HP / Laptop):</span>
+        <button class="vs-btn" id="createRoomBtn">👑 Buat Room VS (Jadi Host)</button>
+        <div class="vs-join-row">
+          <input type="text" class="code-input" id="joinCodeInput" placeholder="KODE" maxlength="4" />
+          <button class="join-btn" id="joinRoomBtn">🔗 Gabung Room</button>
+        </div>
+        <div id="vsErrorMsg" style="font-size:0.8rem;color:#b91c1c;font-weight:800;display:none;"></div>
+      </div>
+    </div>
+
+    <div class="lobby-screen hidden" id="lobbyScreen">
+      <div class="result-title">⚔️ Ruang Tunggu Duel VS</div>
+      <p style="font-size:0.95rem;color:var(--text-muted);font-weight:700;">Bagikan kode ini ke pemain kedua untuk bergabung:</p>
+      <div class="room-code-big" id="hostRoomCode">....</div>
+      <div id="lobbyStatusText" style="font-family:'Fredoka',sans-serif;color:#7e22ce;font-size:1.05rem;">⏳ Menunggu lawan masuk...</div>
+      <button class="start-btn hidden" id="hostStartVsBtn">Mulai Duel Sekarang! ⚔️</button>
+      <button class="chip-btn" id="cancelVsBtn" style="width:100%;padding:10px;">Batal &amp; Kembali</button>
     </div>
 
     <div id="playScreen" class="hidden">
+      <div class="vs-live-bar hidden" id="vsLiveBar">
+        <span id="vsMeLabel">🦁 Kamu: 0</span>
+        <span>⚔️ VS ⚔️</span>
+        <span id="vsOppLabel">🐰 Lawan: 0</span>
+      </div>
+
       <div class="progress-wrap"><div class="progress-fill" id="progressFill"></div></div>
       <div class="quest-box">
         <div class="quest-header">
@@ -268,6 +305,7 @@
       <div class="trophy-icon" id="resultTrophy">🏆</div>
       <div class="result-title" id="resultTitle">Hebat Sekali!</div>
       <div class="grade-banner" id="gradeBanner">Nilai: 100 (Benar 5 dari 5 Soal)</div>
+      <div id="vsResultBox" class="hidden" style="background:#f3e8ff;border:2px solid #c084fc;color:#6b21a8;padding:8px 16px;border-radius:14px;font-family:Fredoka,sans-serif;width:100%;"></div>
       <div id="newStickerNotice" class="hidden" style="background:#dcfce7;color:#166534;padding:8px 16px;border-radius:14px;font-family:Fredoka,sans-serif;">🎉 Stiker Baru Terbuka!</div>
       <div class="result-grid">
         <div class="result-card"><div class="val" id="finalCorrect">0 / 5</div><div class="lbl">✅ Benar</div></div>
@@ -278,11 +316,11 @@
       <button class="start-btn" id="playAgainBtn">Main Lagi 🔄</button>
       <button class="chip-btn" id="backToMenuBtn" style="width:100%;padding:10px;">Kembali ke Menu 🏠</button>
     </div>
-
     <div class="sticker-screen hidden" id="stickerScreen">
       <div class="result-title">🏅 Buku Koleksi Stiker</div>
       <p style="font-size:0.9rem;color:var(--text-muted);font-weight:700;">Raih Nilai minimal 80 untuk membuka stiker baru!</p>
-      <div class="sticker-grid" id="stickerGrid"></div>
+
+       <div class="sticker-grid" id="stickerGrid"></div>
       <button class="start-btn" id="closeStickersBtn">Tutup Koleksi 👍🏻</button>
     </div>
 
@@ -294,23 +332,12 @@
       <button class="chip-btn" id="clearBoardBtn" style="width:100%;padding:8px;color:#b91c1c;border-color:#fca5a5;">🗑️ Reset Papan Skor</button>
     </div>
   </div>
+
       <script>
     const themes = {
-      fruit: [
-        { icon: '🍎', name: 'apel' }, { icon: '🍌', name: 'pisang' },
-        { icon: '🍊', name: 'jeruk' }, { icon: '🍓', name: 'stroberi' },
-        { icon: '🍇', name: 'anggur' }, { icon: '🍉', name: 'semangka' }
-      ],
-      animal: [
-        { icon: '🐶', name: 'anak anjing' }, { icon: '🐱', name: 'anak kucing' },
-        { icon: '🐰', name: 'kelinci' }, { icon: '🐥', name: 'anak ayam' },
-        { icon: '🐢', name: 'kura-kura' }, { icon: '🐠', name: 'ikan hias' }
-      ],
-      sweet: [
-        { icon: '🍦', name: 'es krim' }, { icon: '🍩', name: 'donat' },
-        { icon: '🧁', name: 'kue mangkuk' }, { icon: '🍪', name: 'biskuit' },
-        { icon: '🍫', name: 'cokelat' }, { icon: '🍭', name: 'permen' }
-      ]
+      fruit: [{ icon: '🍎', name: 'apel' }, { icon: '🍌', name: 'pisang' }, { icon: '🍊', name: 'jeruk' }, { icon: '🍓', name: 'stroberi' }, { icon: '🍇', name: 'anggur' }],
+      animal: [{ icon: '🐶', name: 'anak anjing' }, { icon: '🐱', name: 'anak kucing' }, { icon: '🐰', name: 'kelinci' }, { icon: '🐥', name: 'anak ayam' }, { icon: '🐢', name: 'kura-kura' }],
+      sweet: [{ icon: '🍦', name: 'es krim' }, { icon: '🍩', name: 'donat' }, { icon: '🧁', name: 'kue mangkuk' }, { icon: '🍪', name: 'biskuit' }, { icon: '🍭', name: 'permen' }]
     };
 
     const stickerCatalog = [
@@ -323,7 +350,7 @@
     ];
 
     const characters = ['Siti', 'Rani', 'Doni', 'Kiki', 'Milo', 'Lala', 'Toby', 'Budi'];
-    const worksheetAddSamples = [[23, 58], [43, 57], [46, 86], [15, 57], [36, 68], [24, 38], [24, 67], [26, 77], [52, 39], [35, 17], [46, 27], [45, 26], [24, 56], [34, 28], [14, 58], [56, 26]];
+    const worksheetAddSamples = [[23, 58], [43, 57], [46, 86], [15, 57], [36, 68], [24, 38], [24, 67], [26, 77], [52, 39], [35, 17], [46, 27], [45, 26]];
 
     let playerName = localStorage.getItem('mathKidName') || '';
     let playerAvatar = localStorage.getItem('mathKidAvatar') || '🦁';
@@ -331,31 +358,14 @@
     let highScore = parseInt(localStorage.getItem('mathFruitHighScore') || '0', 10);
     let leaderboard = JSON.parse(localStorage.getItem('mathKidLeaderboard') || '[]');
 
-    let selectedTheme = 'fruit';
-    let selectedMode = 'ALL';
-    let totalQuestions = 5;
-    let difficulty = 'easy';
-    let answerType = 'choice';
-    let timerDuration = 0;
+    let selectedTheme = 'fruit', selectedMode = 'ALL', totalQuestions = 5, difficulty = 'easy', answerType = 'choice', timerDuration = 0;
+    let score = 0, currentQuestionIndex = 1, firstTryCorrectCount = 0, wrongCountOnCurrent = 0, totalClicks = 0, correctAnswersTotal = 0, streak = 0;
+    let currentAnswer = '', currentExplanation = '', essayBuffer = '', isAnswered = false, autoNextTimeout = null, countdownInterval = null, timeLeft = 0, currentStorySpoken = '';
 
-    let score = 0;
-    let currentQuestionIndex = 1;
-    let firstTryCorrectCount = 0;
-    let wrongCountOnCurrent = 0;
-    let totalClicks = 0;
-    let correctAnswersTotal = 0;
-    let streak = 0;
-    let currentAnswer = '';
-    let currentExplanation = '';
-    let essayBuffer = '';
-    let isAnswered = false;
-    let autoNextTimeout = null;
-    let countdownInterval = null;
-    let timeLeft = 0;
-    let currentStorySpoken = '';
+    // Variabel Multiplayer VS
+    let peer = null, conn = null, vsRole = 'SOLO', vsQuestionsList = [], oppName = 'Lawan', oppAvatar = '🐰', oppScore = 0, oppDone = false, meDone = false;
 
-    let sfxEnabled = true, bgmEnabled = true, ttsEnabled = true;
-    let audioCtx = null, bgmTimer = null, bgmStep = 0, indoVoice = null;
+    let sfxEnabled = true, bgmEnabled = true, ttsEnabled = true, audioCtx = null, bgmTimer = null, bgmStep = 0, indoVoice = null;
     const bgmMelody = [523.25, 659.25, 783.99, 659.25, 880, 783.99, 659.25, 587.33];
 
     document.getElementById('playerNameInput').value = playerName;
@@ -369,10 +379,7 @@
       const voices = window.speechSynthesis.getVoices();
       indoVoice = voices.find(function(v) { return v.lang && v.lang.toLowerCase().indexOf('id') !== -1; }) || null;
     }
-    if ('speechSynthesis' in window) {
-      loadIndonesianVoice();
-      window.speechSynthesis.onvoiceschanged = loadIndonesianVoice;
-    }
+    if ('speechSynthesis' in window) { loadIndonesianVoice(); window.speechSynthesis.onvoiceschanged = loadIndonesianVoice; }
 
     function initAudio() {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -384,12 +391,10 @@
       if (bgmTimer) clearInterval(bgmTimer);
       bgmTimer = setInterval(function() {
         if (!bgmEnabled || !audioCtx || audioCtx.state !== 'running') return;
-        const freq = bgmMelody[bgmStep % bgmMelody.length];
-        bgmStep++;
+        const freq = bgmMelody[bgmStep % bgmMelody.length]; bgmStep++;
         const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(0.022, audioCtx.currentTime);
+        osc.type = 'sine'; osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.02, audioCtx.currentTime);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
         osc.connect(gain); gain.connect(audioCtx.destination);
         osc.start(); osc.stop(audioCtx.currentTime + 0.36);
@@ -402,25 +407,20 @@
         window.speechSynthesis.cancel();
         const clean = text.replace(/<[^>]*>/g, '').replace(/×/g, ' dikali ').replace(/÷/g, ' dibagi ').replace(/\+/g, ' ditambah ').replace(/=/g, ' sama dengan ');
         const u = new SpeechSynthesisUtterance(clean);
-        u.lang = 'id-ID';
-        if (indoVoice) u.voice = indoVoice;
-        u.rate = 0.93; u.pitch = 1.08;
+        u.lang = 'id-ID'; if (indoVoice) u.voice = indoVoice; u.rate = 0.93; u.pitch = 1.08;
         window.speechSynthesis.speak(u);
       } catch (e) {}
     }
 
     function playTone(freqs, type, step) {
-      if (!sfxEnabled) return;
-      initAudio();
+      if (!sfxEnabled) return; initAudio();
       freqs.forEach(function(f, i) {
         const osc = audioCtx.createOscillator(), gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(f, audioCtx.currentTime + i * step);
+        osc.type = type; osc.frequency.setValueAtTime(f, audioCtx.currentTime + i * step);
         gain.gain.setValueAtTime(0.2, audioCtx.currentTime + i * step);
         gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * step + 0.3);
         osc.connect(gain); gain.connect(audioCtx.destination);
-        osc.start(audioCtx.currentTime + i * step);
-        osc.stop(audioCtx.currentTime + i * step + 0.32);
+        osc.start(audioCtx.currentTime + i * step); osc.stop(audioCtx.currentTime + i * step + 0.32);
       });
     }
 
@@ -442,165 +442,272 @@
       return '<div class="vertical-math-card"><div class="carry-row"><input type="text" maxlength="1" class="carry-box" placeholder="·"></div><div class="v-row">' + topNum + '</div><div class="v-row">' + bottomNum + '</div><div class="v-line-wrap"><div class="v-line"></div><div class="v-op">' + symbol + '</div></div><div class="v-qmark">?</div></div>';
     }
 
-    function generateQuestion() {
-      isAnswered = false;
-      wrongCountOnCurrent = 0;
-      essayBuffer = '';
-      document.getElementById('essayDisplay').textContent = '?';
-      document.getElementById('showHintBtn').style.display = 'none';
-      document.getElementById('hintBox').style.display = 'none';
-      document.getElementById('progressFill').style.width = (((currentQuestionIndex - 1) / totalQuestions) * 100) + '%';
+    function buildClockSVG(hour, minute) {
+      const hourAngle = ((hour % 12) + minute / 60) * 30;
+      const minAngle = minute * 6;
+      let nums = '';
+      for (let n = 1; n <= 12; n++) {
+        const rad = (n * 30 - 90) * Math.PI / 180;
+        const x = 90 + 66 * Math.cos(rad);
+        const y = 95 + 66 * Math.sin(rad);
+        nums += '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="14" font-weight="700" fill="#2d3436">' + n + '</text>';
+      }
+      return '<svg width="180" height="180" viewBox="0 0 180 180">' +
+        '<circle cx="90" cy="90" r="84" fill="#ffffff" stroke="#3b82f6" stroke-width="6"/>' +
+        nums +
+        '<line x1="90" y1="90" x2="90" y2="48" stroke="#ff6b6b" stroke-width="6" stroke-linecap="round" transform="rotate(' + hourAngle + ' 90 90)"/>' +
+        '<line x1="90" y1="90" x2="90" y2="30" stroke="#2d3436" stroke-width="4" stroke-linecap="round" transform="rotate(' + minAngle + ' 90 90)"/>' +
+        '<circle cx="90" cy="90" r="6" fill="#2d3436"/>' +
+      '</svg>';
+    }
 
-      const ops = ['+', '-', '×', '÷', 'CMP', 'V+', 'V-'];
+    function createSingleQuestionData() {
+      const ops = ['+', '-', '×', '÷', 'CMP', 'CLOCK', 'V+', 'V-'];
       const op = selectedMode === 'ALL' ? pickRandom(ops) : selectedMode;
       const item = pickRandom(themes[selectedTheme]);
       const hero = playerName || pickRandom(characters);
       const friend = pickRandom(characters.filter(function(c) { return c !== hero; }));
 
-      let a, b, answer, storyText, spokenText, visualHTML, hintText, explanation;
+      let a, b, answer, storyText, spokenText, visualHTML, hintText, explanation, choicesList = [];
       const isVertical = (op === 'V+' || op === 'V-');
       const isCompare = (op === 'CMP');
+      const isClock = (op === 'CLOCK');
 
-      if (op === '+') {
+      if (isClock) {
+        const h = randInt(1, 12);
+        const mOptions = difficulty === 'easy' ? [0] : (difficulty === 'medium' ? [0, 30] : [0, 15, 30, 45]);
+        const m = pickRandom(mOptions);
+        const fmt = function(hr, mn) { return (hr < 10 ? '0' : '') + hr + ':' + (mn < 10 ? '0' : '') + mn; };
+        answer = fmt(h, m);
+        storyText = '🕒 <b>Jam berapa sekarang?</b> Perhatikan jarum merah (jam) dan jarum hitam (menit)!';
+        spokenText = 'Jam berapa yang ditunjukkan pada gambar jam sekarang?';
+        visualHTML = buildClockSVG(h, m);
+        hintText = 'Jarum pendek merah = jam, jarum panjang hitam = menit';
+        explanation = 'Jarum merah menunjuk angka ' + h + ' dan jarum panjang di menit ' + (m === 0 ? '00 (tepat)' : m) + ', jadi pukul ' + answer + '.';
+
+        const cSet = new Set([answer]);
+        while (cSet.size < 4) {
+          const rh = randInt(1, 12);
+          const rm = pickRandom(mOptions);
+          cSet.add(fmt(rh, rm));
+        }
+        choicesList = Array.from(cSet).sort(function() { return Math.random() - 0.5; }).map(function(t) {
+          return { val: t, label: '🕒 ' + t, sub: '' };
+        });
+            } else if (op === '+') {
         const max = difficulty === 'easy' ? 8 : (difficulty === 'medium' ? 15 : 30);
-        a = randInt(1, max); b = randInt(1, max); answer = a + b;
+        a = randInt(1, max); b = randInt(1, max); answer = String(a + b);
         storyText = hero + ' punya <b>' + a + ' ' + item.name + '</b>, lalu ' + friend + ' memberi <b>' + b + ' ' + item.name + '</b> lagi. Berapa jumlah semua ' + item.name + '?';
         spokenText = storyText;
         visualHTML = '<div class="fruit-group">' + renderIcons(item.icon, a, 0) + '</div><div class="math-operator">+</div><div class="fruit-group">' + renderIcons(item.icon, b, 0) + '</div>';
         hintText = a + ' + ' + b + ' = ?';
-        explanation = 'Gabungkan ' + a + ' dan ' + b + ': hitung maju dari ' + a + ' sebanyak ' + b + ' langkah, hasilnya ' + answer + '.';
+        explanation = 'Gabungkan ' + a + ' dan ' + b + ', hasilnya ' + answer + '.';
       } else if (op === '-') {
         const max = difficulty === 'easy' ? 10 : (difficulty === 'medium' ? 20 : 40);
-        a = randInt(4, max); b = randInt(1, a - 1); answer = a - b;
+        a = randInt(4, max); b = randInt(1, a - 1); answer = String(a - b);
         storyText = hero + ' memiliki <b>' + a + ' ' + item.name + '</b>, lalu <b>' + b + ' ' + item.name + '</b> diberikan kepada ' + friend + '. Berapa sisanya?';
         spokenText = storyText;
         visualHTML = '<div class="fruit-group">' + renderIcons(item.icon, a, b) + '</div><div class="math-operator">-</div><div class="fruit-group">' + renderIcons(item.icon, b, 0) + '</div>';
         hintText = a + ' - ' + b + ' = ?';
-        explanation = 'Dari ' + a + ', kurangi ' + b + ' (lihat gambar yang redup), maka sisanya adalah ' + answer + '.';
-          } else if (op === '×') {
+        explanation = 'Dari ' + a + ' dikurangi ' + b + ', sisanya adalah ' + answer + '.';
+      } else if (op === '×') {
         a = randInt(2, difficulty === 'easy' ? 4 : (difficulty === 'medium' ? 6 : 9));
         b = randInt(2, difficulty === 'easy' ? 3 : (difficulty === 'medium' ? 5 : 8));
-        answer = a * b;
+        answer = String(a * b);
         storyText = 'Ada <b>' + a + ' kotak</b>, masing-masing berisi <b>' + b + ' ' + item.name + '</b>. Berapa total semua ' + item.name + '?';
         spokenText = storyText;
         let groups = '';
         for (let i = 0; i < Math.min(a, 6); i++) groups += '<div class="fruit-group">' + renderIcons(item.icon, b, 0) + '</div>';
         visualHTML = groups;
         hintText = a + ' kelompok × ' + b + ' = ?';
-        explanation = a + ' kelompok berisi ' + b + ' artinya menjumlahkan ' + b + ' sebanyak ' + a + ' kali, hasilnya ' + answer + '.';
+        explanation = a + ' dikali ' + b + ' sama dengan ' + answer + '.';
       } else if (op === '÷') {
         b = randInt(2, difficulty === 'easy' ? 3 : (difficulty === 'medium' ? 5 : 8));
-        answer = randInt(2, difficulty === 'easy' ? 4 : (difficulty === 'medium' ? 6 : 9));
-        a = b * answer;
+        const ansNum = randInt(2, difficulty === 'easy' ? 4 : (difficulty === 'medium' ? 6 : 9));
+        a = b * ansNum; answer = String(ansNum);
         storyText = hero + ' membagi <b>' + a + ' ' + item.name + '</b> sama rata untuk <b>' + b + ' teman</b>. Berapa yang didapat setiap teman?';
         spokenText = storyText;
         visualHTML = '<div class="fruit-group">' + renderIcons(item.icon, a, 0) + '</div><div class="math-operator">÷</div><div class="fruit-group" style="font-family:Fredoka,sans-serif;font-size:1.05rem;color:#0284c7;">👦👧 ' + b + ' Teman</div>';
         hintText = a + ' ÷ ' + b + ' = ?';
-        explanation = 'Karena ' + b + ' × ' + answer + ' = ' + a + ', maka ' + a + ' dibagi ' + b + ' sama dengan ' + answer + '.';
-      } else if (op === 'CMP') {
+        explanation = a + ' dibagi ' + b + ' sama dengan ' + answer + '.';
+      } else if (isCompare) {
         const max = difficulty === 'easy' ? 10 : (difficulty === 'medium' ? 25 : 99);
         a = randInt(1, max); b = randInt(1, max);
         answer = a > b ? '>' : (a < b ? '<' : '=');
-        storyText = 'Bandingkan kedua kotak di bawah ini! Tanda mana yang tepat di antara <b>' + a + '</b> dan <b>' + b + '</b>?';
+        storyText = 'Bandingkan kedua kotak! Tanda mana yang tepat di antara <b>' + a + '</b> dan <b>' + b + '</b>?';
         spokenText = 'Bandingkan angka ' + a + ' dan ' + b + '. Apakah lebih besar, lebih kecil, atau sama dengan?';
         visualHTML = '<div class="fruit-group">' + renderIcons(item.icon, a, 0) + '</div><div class="math-operator">?</div><div class="fruit-group">' + renderIcons(item.icon, b, 0) + '</div>';
         hintText = a + '  [ ? ]  ' + b;
-        explanation = a > b ? (a + ' lebih banyak daripada ' + b + ', jadi tandanya >') : (a < b ? (a + ' lebih sedikit daripada ' + b + ', jadi tandanya <') : 'Jumlah keduanya sama, jadi tandanya =');
+        explanation = a > b ? (a + ' lebih besar dari ' + b + ' (>)') : (a < b ? (a + ' lebih kecil dari ' + b + ' (<)') : 'Keduanya sama (=)');
+        choicesList = [{ val: '>', label: '> (Lebih Besar)', sub: '' }, { val: '<', label: '< (Lebih Kecil)', sub: '' }, { val: '=', label: '= (Sama Dengan)', sub: '' }];
       } else if (op === 'V+') {
         if (difficulty === 'easy') { a = randInt(11, 44); b = randInt(11, 44); }
         else if (difficulty === 'medium') { const p = pickRandom(worksheetAddSamples); a = p[0]; b = p[1]; }
         else { a = randInt(125, 489); b = randInt(118, 495); }
-        answer = a + b;
+        answer = String(a + b);
         storyText = 'Hitung <b>Penjumlahan Bersusun</b> berikut dari angka satuan (kanan) dulu!';
         spokenText = 'Berapakah hasil penjumlahan bersusun ' + a + ' ditambah ' + b + '?';
         visualHTML = buildVerticalCard(a, b, '+');
         hintText = 'Kotak putus-putus di atas untuk angka simpanan';
-        const sat = (a % 10) + (b % 10);
-        explanation = 'Satuan: ' + (a % 10) + ' + ' + (b % 10) + ' = ' + sat + (sat >= 10 ? ' (tulis ' + (sat % 10) + ', simpan 1 ke puluhan)' : '') + '. Total seluruhnya = ' + answer + '.';
+        explanation = 'Hasil penjumlahan ' + a + ' + ' + b + ' adalah ' + answer + '.';
       } else {
         if (difficulty === 'easy') { a = randInt(25, 89); b = randInt(11, a - 5); }
         else if (difficulty === 'medium') { a = randInt(41, 95); b = randInt(16, a - 12); }
         else { a = randInt(250, 890); b = randInt(125, a - 55); }
-        answer = a - b;
+        answer = String(a - b);
         storyText = 'Hitung <b>Pengurangan Bersusun</b> berikut dari angka satuan (kanan) dulu!';
         spokenText = 'Berapakah hasil pengurangan bersusun ' + a + ' dikurangi ' + b + '?';
         visualHTML = buildVerticalCard(a, b, '-');
         hintText = 'Kotak putus-putus di atas untuk catatan pinjaman';
-        explanation = 'Kurangkan angka satuan terlebih dahulu (pinjam 1 puluhan jika angka atas lebih kecil), hasil akhirnya adalah ' + answer + '.';
+        explanation = 'Hasil pengurangan ' + a + ' - ' + b + ' adalah ' + answer + '.';
       }
 
-      currentAnswer = String(answer);
-      currentStorySpoken = spokenText;
-      currentExplanation = explanation;
-
-      document.getElementById('questBadge').textContent = 'Soal ' + currentQuestionIndex + ' dari ' + totalQuestions;
-      document.getElementById('questStory').innerHTML = storyText;
-      document.getElementById('fruitEquation').innerHTML = visualHTML;
-      document.getElementById('equationHint').textContent = hintText;
-      speakText(currentStorySpoken);
-
-      const fb = document.getElementById('feedbackMsg');
-      fb.className = 'feedback-message'; fb.textContent = '';
-
-      const optionsGrid = document.getElementById('optionsGrid');
-      const essayBox = document.getElementById('essayBox');
-
-      if (answerType === 'choice' || isCompare) {
-        optionsGrid.style.display = 'grid';
-        essayBox.style.display = 'none';
-        optionsGrid.innerHTML = '';
-
-        let list = [];
-        if (isCompare) {
-          list = [
-            { val: '>', label: '> (Lebih Besar)' },
-            { val: '<', label: '< (Lebih Kecil)' },
-            { val: '=', label: '= (Sama Dengan)' }
-          ];
-        } else {
-          const set = new Set([Number(answer)]);
-          while (set.size < 4) {
-            const cand = Number(answer) + randInt(Number(answer) > 30 ? -12 : -4, Number(answer) > 30 ? 12 : 4);
-            if (cand > 0 && cand !== Number(answer)) set.add(cand);
-          }
-          list = Array.from(set).sort(function() { return Math.random() - 0.5; }).map(function(n) {
-            const sub = (!isVertical && n <= 10) ? item.icon.repeat(n) : (isVertical ? '✨' : item.icon + ' × ' + n);
-            return { val: String(n), label: String(n), sub: sub };
-          });
+      if (!isCompare && !isClock) {
+        const numAns = Number(answer);
+        const set = new Set([numAns]);
+        while (set.size < 4) {
+          const cand = numAns + randInt(numAns > 30 ? -12 : -4, numAns > 30 ? 12 : 4);
+          if (cand > 0 && cand !== numAns) set.add(cand);
         }
+        choicesList = Array.from(set).sort(function() { return Math.random() - 0.5; }).map(function(n) {
+          const sub = (!isVertical && n <= 10) ? item.icon.repeat(n) : (isVertical ? '✨' : item.icon + ' × ' + n);
+          return { val: String(n), label: String(n), sub: sub };
+        });
+      }
+      return { answer: answer, storyText: storyText, spokenText: spokenText, visualHTML: visualHTML, hintText: hintText, explanation: explanation, choicesList: choicesList, forceChoice: (isCompare || isClock) };
+    }
 
-        list.forEach(function(opt) {
+    function renderCurrentQuestion() {
+      isAnswered = false; wrongCountOnCurrent = 0; essayBuffer = '';
+      document.getElementById('essayDisplay').textContent = '?';
+      document.getElementById('showHintBtn').style.display = 'none';
+      document.getElementById('hintBox').style.display = 'none';
+      document.getElementById('progressFill').style.width = (((currentQuestionIndex - 1) / totalQuestions) * 100) + '%';
+      const q = (vsRole !== 'SOLO' && vsQuestionsList[currentQuestionIndex - 1]) ? vsQuestionsList[currentQuestionIndex - 1] : createSingleQuestionData();
+      currentAnswer = q.answer; currentStorySpoken = q.spokenText; currentExplanation = q.explanation;
+      document.getElementById('questBadge').textContent = 'Soal ' + currentQuestionIndex + ' dari ' + totalQuestions;
+      document.getElementById('questStory').innerHTML = q.storyText;
+      document.getElementById('fruitEquation').innerHTML = q.visualHTML;
+      document.getElementById('equationHint').textContent = q.hintText;
+      speakText(currentStorySpoken);
+      const fb = document.getElementById('feedbackMsg'); fb.className = 'feedback-message'; fb.textContent = '';
+      const optionsGrid = document.getElementById('optionsGrid'), essayBox = document.getElementById('essayBox');
+      if (answerType === 'choice' || q.forceChoice) {
+        optionsGrid.style.display = 'grid'; essayBox.style.display = 'none'; optionsGrid.innerHTML = '';
+        q.choicesList.forEach(function(opt) {
           const btn = document.createElement('button');
           btn.className = 'option-card';
           btn.innerHTML = '<span class="option-number">' + opt.label + '</span>' + (opt.sub ? '<span class="option-fruits">' + opt.sub + '</span>' : '');
           btn.onclick = function() { checkAnswer(opt.val, btn); };
           optionsGrid.appendChild(btn);
         });
-    } else {
-optionsGrid.style.display = 'none';
-essayBox.style.display = 'flex';
+      } else {
+        optionsGrid.style.display = 'none'; essayBox.style.display = 'flex';
+      }
+    }
+
+function updateVsScoreboard() {
+if (vsRole === 'SOLO') return;
+document.getElementById('vsMeLabel').textContent = playerAvatar + ' ' + (playerName || 'Kamu') + ': ' + score;
+document.getElementById('vsOppLabel').textContent = oppAvatar + ' ' + oppName + ': ' + oppScore;
 }
+function setupPeerConnection(connection) {
+conn = connection;
+conn.on('data', function(data) {
+if (data.type === 'HELLO') {
+oppName = data.name || 'Lawan'; oppAvatar = data.avatar || '🐰';
+if (vsRole === 'HOST') {
+document.getElementById('lobbyStatusText').textContent = '✅ ' + oppAvatar + ' ' + oppName + ' sudah bergabung!';
+document.getElementById('hostStartVsBtn').classList.remove('hidden');
+conn.send({ type: 'HELLO', name: playerName || 'Host', avatar: playerAvatar });
 }
+} else if (data.type === 'START_VS') {
+vsQuestionsList = data.questions; totalQuestions = data.totalQuestions;
+timerDuration = data.timerDuration; difficulty = data.difficulty; answerType = data.answerType;
+beginPlaySession();
+} else if (data.type === 'SCORE_UPDATE') {
+oppScore = data.score; updateVsScoreboard();
+} else if (data.type === 'FINISHED') {
+oppScore = data.score; oppDone = true; updateVsScoreboard();
+if (meDone) showVsOutcome();
+}
+});
+conn.on('close', function() {
+if (vsRole !== 'SOLO') alert('Koneksi dengan lawan terputus.');
+});
+}
+document.getElementById('createRoomBtn').addEventListener('click', function() {
+playerName = document.getElementById('playerNameInput').value.trim();
+localStorage.setItem('mathKidName', playerName);
+vsRole = 'HOST';
+const code = Math.random().toString(36).substring(2, 6).toUpperCase();
+document.getElementById('startScreen').classList.add('hidden');
+document.getElementById('lobbyScreen').classList.remove('hidden');
+document.getElementById('hostRoomCode').textContent = code;
+document.getElementById('lobbyStatusText').textContent = '⏳ Menunggu lawan masuk...';
+document.getElementById('hostStartVsBtn').classList.add('hidden');
+if (peer) peer.destroy();
+peer = new Peer('MATHKID-' + code);
+peer.on('connection', function(c) { setupPeerConnection(c); });
+peer.on('error', function() { alert('Gagal membuat room, coba klik ulang.'); backToMenu(); });
+});
+document.getElementById('joinRoomBtn').addEventListener('click', function() {
+const code = document.getElementById('joinCodeInput').value.trim().toUpperCase();
+const errEl = document.getElementById('vsErrorMsg');
+if (code.length < 4) { errEl.textContent = 'Masukkan 4 huruf kode room!'; errEl.style.display = 'block'; return; }
+errEl.style.display = 'none';
+playerName = document.getElementById('playerNameInput').value.trim();
+localStorage.setItem('mathKidName', playerName);
+vsRole = 'GUEST';
+document.getElementById('startScreen').classList.add('hidden');
+document.getElementById('lobbyScreen').classList.remove('hidden');
+document.getElementById('hostRoomCode').textContent = code;
+document.getElementById('lobbyStatusText').textContent = '🔗 Menghubungkan ke Host...';
+document.getElementById('hostStartVsBtn').classList.add('hidden');
+if (peer) peer.destroy();
+peer = new Peer();
+peer.on('open', function() {
+const c = peer.connect('MATHKID-' + code);
+setupPeerConnection(c);
+c.on('open', function() {
+document.getElementById('lobbyStatusText').textContent = '✅ Terhubung! Menunggu Host memulai duel...';
+c.send({ type: 'HELLO', name: playerName || 'Tamu', avatar: playerAvatar });
+});
+});
+peer.on('error', function() { alert('Kode Room tidak ditemukan!'); backToMenu(); });
+});
+document.getElementById('hostStartVsBtn').addEventListener('click', function() {
+vsQuestionsList = [];
+for (let i = 0; i < totalQuestions; i++) vsQuestionsList.push(createSingleQuestionData());
+if (conn && conn.open) {
+conn.send({ type: 'START_VS', questions: vsQuestionsList, totalQuestions: totalQuestions, timerDuration: timerDuration, difficulty: difficulty, answerType: answerType });
+}
+beginPlaySession();
+});
 function formatTime(sec) {
 const m = Math.floor(sec / 60), s = sec % 60;
 return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
 }
-function startGame() {
+function beginPlaySession() {
 playerName = document.getElementById('playerNameInput').value.trim();
 localStorage.setItem('mathKidName', playerName);
 document.getElementById('headerTitle').textContent = playerName ? ('Petualangan ' + playerName) : 'Petualangan Belajar';
 initAudio(); loadIndonesianVoice(); playTone([600], 'triangle', 0.05);
-score = 0; currentQuestionIndex = 1; firstTryCorrectCount = 0;
-totalClicks = 0; correctAnswersTotal = 0; streak = 0;
+score = 0; oppScore = 0; oppDone = false; meDone = false;
+currentQuestionIndex = 1; firstTryCorrectCount = 0; totalClicks = 0; correctAnswersTotal = 0; streak = 0;
 document.getElementById('score').textContent = '0';
 document.getElementById('comboBadge').classList.add('hidden');
 document.getElementById('startScreen').classList.add('hidden');
+document.getElementById('lobbyScreen').classList.add('hidden');
 document.getElementById('resultScreen').classList.add('hidden');
 document.getElementById('stickerScreen').classList.add('hidden');
 document.getElementById('boardScreen').classList.add('hidden');
 document.getElementById('playScreen').classList.remove('hidden');
 document.getElementById('scorePill').classList.remove('hidden');
 document.getElementById('homeBtn').classList.remove('hidden');
+const vsBar = document.getElementById('vsLiveBar');
+if (vsRole !== 'SOLO') { vsBar.classList.remove('hidden'); updateVsScoreboard(); }
+else { vsBar.classList.add('hidden'); }
 if (countdownInterval) clearInterval(countdownInterval);
 const timerPill = document.getElementById('timerPill');
 if (timerDuration > 0) {
@@ -616,11 +723,28 @@ if (timeLeft <= 0) { clearInterval(countdownInterval); endGame('Waktu Habis! ⏰
 } else {
 timerPill.classList.add('hidden');
 }
-generateQuestion();
+renderCurrentQuestion();
+}
+function showVsOutcome() {
+const vsBox = document.getElementById('vsResultBox');
+vsBox.classList.remove('hidden');
+if (!oppDone) {
+vsBox.textContent = '⏳ Menunggu ' + oppName + ' menyelesaikan soal... (Skor ' + oppName + ': ' + oppScore + ')';
+} else if (score > oppScore) {
+vsBox.textContent = '🏆 KAMU MENANG DUEL! (' + score + ' vs ' + oppScore + ' melawan ' + oppName + ')';
+} else if (score < oppScore) {
+vsBox.textContent = '🥈 ' + oppName + ' Menang Tipis! (' + score + ' vs ' + oppScore + ')';
+} else {
+vsBox.textContent = '🤝 HASIL SERI! (' + score + ' vs ' + oppScore + ')';
+}
 }
 function endGame(reasonTitle) {
 if (autoNextTimeout) clearTimeout(autoNextTimeout);
 if (countdownInterval) clearInterval(countdownInterval);
+meDone = true;
+if (vsRole !== 'SOLO' && conn && conn.open) {
+conn.send({ type: 'FINISHED', score: score });
+}
 if (score > highScore) {
 highScore = score;
 localStorage.setItem('mathFruitHighScore', highScore);
@@ -628,11 +752,11 @@ document.getElementById('highScoreDisplay').textContent = highScore;
 }
 const finalGrade = Math.round((firstTryCorrectCount / totalQuestions) * 100);
 const accuracy = totalClicks > 0 ? Math.round((correctAnswersTotal / totalClicks) * 100) : 0;
-const opNames = { ALL: 'Campuran', '+': 'Tambah', '-': 'Kurang', '×': 'Kali', '÷': 'Bagi', CMP: 'Bandingkan', 'V+': 'Tambah Susun', 'V-': 'Kurang Susun' };
+const opNames = { ALL: 'Campuran', CLOCK: 'Tebak Jam', '+': 'Tambah', '-': 'Kurang', '×': 'Kali', '÷': 'Bagi', CMP: 'Bandingkan', 'V+': 'Tambah Susun', 'V-': 'Kurang Susun' };
 const now = new Date();
 const timeStr = now.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' }) + ' ' + now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
 leaderboard.push({
-name: playerName || 'Anak Hebat',
+name: (vsRole !== 'SOLO' ? '⚔️ ' : '') + (playerName || 'Anak Hebat'),
 avatar: playerAvatar,
 mode: opNames[selectedMode] || selectedMode,
 grade: finalGrade,
@@ -644,22 +768,23 @@ leaderboard.sort(function(a, b) { return b.grade - a.grade || b.points - a.point
 if (leaderboard.length > 30) leaderboard = leaderboard.slice(0, 30);
 localStorage.setItem('mathKidLeaderboard', JSON.stringify(leaderboard));
 document.getElementById('boardCountTag').textContent = leaderboard.length;
-const notice = document.getElementById('newStickerNotice');
-notice.classList.add('hidden');
+const notice = document.getElementById('newStickerNotice'); notice.classList.add('hidden');
 if (finalGrade >= 80 && unlockedStickers.length < stickerCatalog.length) {
 const locked = stickerCatalog.filter(function(s) { return unlockedStickers.indexOf(s.id) === -1; });
 if (locked.length > 0) {
-const newSticker = pickRandom(locked);
-unlockedStickers.push(newSticker.id);
+const ns = pickRandom(locked); unlockedStickers.push(ns.id);
 localStorage.setItem('mathKidStickers', JSON.stringify(unlockedStickers));
 document.getElementById('stickerCountTag').textContent = unlockedStickers.length + '/12';
-notice.textContent = '🎉 Hadiah Stiker Baru Terbuka: ' + newSticker.icon + ' ' + newSticker.name + '!';
+notice.textContent = '🎉 Hadiah Stiker Baru: ' + ns.icon + ' ' + ns.name + '!';
 notice.classList.remove('hidden');
 }
 }
 document.getElementById('playScreen').classList.add('hidden');
 document.getElementById('timerPill').classList.add('hidden');
 document.getElementById('resultScreen').classList.remove('hidden');
+const vsBox = document.getElementById('vsResultBox');
+if (vsRole !== 'SOLO') showVsOutcome();
+else vsBox.classList.add('hidden');
 const who = playerName ? (' ' + playerName) : '';
 document.getElementById('resultTitle').textContent = reasonTitle || ('Hebat Sekali' + who + '! 🎉');
 document.getElementById('resultTrophy').textContent = finalGrade >= 80 ? '🏆' : (finalGrade >= 60 ? '🥇' : '⭐');
@@ -668,20 +793,18 @@ document.getElementById('finalCorrect').textContent = firstTryCorrectCount + ' /
 document.getElementById('finalScore').textContent = score;
 document.getElementById('finalAccuracy').textContent = accuracy + '%';
 playTone([523.25, 659.25, 783.99, 1046.5], 'triangle', 0.1);
-speakText('Selesai! Nilai' + who + ' adalah ' + finalGrade + '. Benar ' + firstTryCorrectCount + ' dari ' + totalQuestions + ' soal.');
+speakText('Selesai! Nilai' + who + ' adalah ' + finalGrade);
 }
 function backToMenu() {
 if (autoNextTimeout) clearTimeout(autoNextTimeout);
 if (countdownInterval) clearInterval(countdownInterval);
 if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+if (peer) { peer.destroy(); peer = null; }
+conn = null; vsRole = 'SOLO';
 playTone([600], 'triangle', 0.05);
-document.getElementById('playScreen').classList.add('hidden');
-document.getElementById('resultScreen').classList.add('hidden');
-document.getElementById('stickerScreen').classList.add('hidden');
-document.getElementById('boardScreen').classList.add('hidden');
-document.getElementById('timerPill').classList.add('hidden');
-document.getElementById('scorePill').classList.add('hidden');
-document.getElementById('homeBtn').classList.add('hidden');
+['playScreen', 'resultScreen', 'stickerScreen', 'boardScreen', 'lobbyScreen', 'timerPill', 'scorePill', 'homeBtn'].forEach(function(id) {
+document.getElementById(id).classList.add('hidden');
+});
 document.getElementById('startScreen').classList.remove('hidden');
 }
 function checkAnswer(selected, btnElement) {
@@ -690,8 +813,7 @@ totalClicks++;
 const fb = document.getElementById('feedbackMsg');
 const who = playerName ? (' ' + playerName) : '';
 if (String(selected) === currentAnswer) {
-isAnswered = true;
-correctAnswersTotal++;
+isAnswered = true; correctAnswersTotal++;
 if (wrongCountOnCurrent === 0) firstTryCorrectCount++;
 streak++;
 playTone([523.25, 659.25, 783.99, 1046.5], 'triangle', 0.1);
@@ -701,47 +823,42 @@ const base = difficulty === 'easy' ? 10 : (difficulty === 'medium' ? 15 : 20);
 const bonus = streak >= 2 ? (streak * 2) : 0;
 score += (base + bonus);
 document.getElementById('score').textContent = score;
-const comboBadge = document.getElementById('comboBadge');
-if (streak >= 2) {
-comboBadge.textContent = '🔥 Combo x' + streak + ' (+' + bonus + ')';
-comboBadge.classList.remove('hidden');
+if (vsRole !== 'SOLO') {
+updateVsScoreboard();
+if (conn && conn.open) conn.send({ type: 'SCORE_UPDATE', score: score });
 }
+const comboBadge = document.getElementById('comboBadge');
+if (streak >= 2) { comboBadge.textContent = '🔥 Combo x' + streak + ' (+' + bonus + ')'; comboBadge.classList.remove('hidden'); }
 const winMsg = 'Yeh... Selamat' + who + ' kamu benar menjawab nya 🎉';
-fb.textContent = winMsg;
-fb.className = 'feedback-message show-success';
+fb.textContent = winMsg; fb.className = 'feedback-message show-success';
 speakText(winMsg);
 document.getElementById('progressFill').style.width = ((currentQuestionIndex / totalQuestions) * 100) + '%';
 autoNextTimeout = setTimeout(function() {
 if (currentQuestionIndex >= totalQuestions) endGame('Petualangan Selesai! 🎉');
-else { currentQuestionIndex++; generateQuestion(); }
-}, 2000);
+else { currentQuestionIndex++; renderCurrentQuestion(); }
+}, 1800);
 } else {
-wrongCountOnCurrent++;
-streak = 0;
+wrongCountOnCurrent++; streak = 0;
 document.getElementById('comboBadge').classList.add('hidden');
 playTone([329.63, 261.63], 'sine', 0.16);
 if (btnElement) { btnElement.classList.add('wrong'); btnElement.disabled = true; }
 const loseMsg = 'Yah... Jawaban kamu salah, coba lagi ya...';
-fb.textContent = loseMsg;
-fb.className = 'feedback-message show-error';
+fb.textContent = loseMsg; fb.className = 'feedback-message show-error';
 speakText(loseMsg);
-if (wrongCountOnCurrent >= 2) {
-document.getElementById('showHintBtn').style.display = 'inline-block';
+if (wrongCountOnCurrent >= 2) document.getElementById('showHintBtn').style.display = 'inline-block';
 }
 }
+function renderLeaderboard() {
+const listEl = document.getElementById('boardList'); listEl.innerHTML = '';
+if (leaderboard.length === 0) {
+listEl.innerHTML = 'Belum ada skor tercatat. Yuk mulai bermain! 🚀';
+return;
 }
-    function renderLeaderboard() {
-      const listEl = document.getElementById('boardList');
-      listEl.innerHTML = '';
-      if (leaderboard.length === 0) {
-        listEl.innerHTML = '<div style="padding:20px;color:var(--text-muted);font-weight:700;">Belum ada skor tercatat. Yuk mulai bermain! 🚀</div>';
-        return;
-      }
-      leaderboard.forEach(function(item, idx) {
-        const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : (idx + 1)));
-        const topClass = idx < 3 ? (' top-' + (idx + 1)) : '';
-        const row = document.createElement('div');
-        row.className = 'board-row' + topClass;
+leaderboard.forEach(function(item, idx) {
+const medal = idx === 0 ? '🥇' : (idx === 1 ? '🥈' : (idx === 2 ? '🥉' : (idx + 1)));
+const topClass = idx < 3 ? (' top-' + (idx + 1)) : '';
+const row = document.createElement('div');
+row.className = 'board-row' + topClass;
         row.innerHTML =
           '<div class="board-left">' +
             '<div class="board-rank">' + medal + '</div>' +
@@ -756,32 +873,25 @@ document.getElementById('showHintBtn').style.display = 'inline-block';
             '<div class="b-pts">⭐ ' + item.points + ' pts</div>' +
           '</div>';
         listEl.appendChild(row);
-      });
-    }
 
+});
+}
 document.querySelectorAll('#keypadGrid .key-btn').forEach(function(btn) {
 btn.addEventListener('click', function() {
 if (isAnswered) return;
 playTone([600], 'triangle', 0.04);
 const k = btn.dataset.key;
-if (k === 'DEL') {
-essayBuffer = essayBuffer.slice(0, -1);
-document.getElementById('essayDisplay').textContent = essayBuffer || '?';
-} else if (k === 'OK') {
-if (essayBuffer !== '') checkAnswer(essayBuffer, null);
-} else if (essayBuffer.length < 4) {
-essayBuffer += k;
-document.getElementById('essayDisplay').textContent = essayBuffer;
-}
+if (k === 'DEL') { essayBuffer = essayBuffer.slice(0, -1); document.getElementById('essayDisplay').textContent = essayBuffer || '?'; }
+else if (k === 'OK') { if (essayBuffer !== '') checkAnswer(essayBuffer, null); }
+else if (essayBuffer.length < 4) { essayBuffer += k; document.getElementById('essayDisplay').textContent = essayBuffer; }
 });
 });
-function bindChips(selector, activeClass, callback) {
-document.querySelectorAll(selector + ' .chip-btn').forEach(function(btn) {
+function bindChips(sel, cls, cb) {
+document.querySelectorAll(sel + ' .chip-btn').forEach(function(btn) {
 btn.addEventListener('click', function() {
 playTone([600], 'triangle', 0.04);
-document.querySelectorAll(selector + ' .chip-btn').forEach(function(b) { b.classList.remove(activeClass); });
-btn.classList.add(activeClass);
-callback(btn);
+document.querySelectorAll(sel + ' .chip-btn').forEach(function(b) { b.classList.remove(cls); });
+btn.classList.add(cls); cb(btn);
 });
 });
 }
@@ -795,50 +905,45 @@ document.querySelectorAll('#avatarGroup .avatar-btn').forEach(function(btn) {
 btn.addEventListener('click', function() {
 playTone([600], 'triangle', 0.04);
 document.querySelectorAll('#avatarGroup .avatar-btn').forEach(function(b) { b.classList.remove('selected'); });
-btn.classList.add('selected');
-playerAvatar = btn.dataset.av;
+btn.classList.add('selected'); playerAvatar = btn.dataset.av;
 localStorage.setItem('mathKidAvatar', playerAvatar);
 document.getElementById('headerAvatar').textContent = playerAvatar;
 });
 });
 document.getElementById('showHintBtn').addEventListener('click', function() {
 const hb = document.getElementById('hintBox');
-hb.textContent = '💡 Cara Hitung: ' + currentExplanation;
-hb.style.display = 'block';
+hb.textContent = '💡 Cara Hitung: ' + currentExplanation; hb.style.display = 'block';
 speakText(currentExplanation);
 });
 document.getElementById('openStickersBtn').addEventListener('click', function() {
 playTone([600], 'triangle', 0.04);
-const grid = document.getElementById('stickerGrid');
-grid.innerHTML = '';
+const grid = document.getElementById('stickerGrid'); grid.innerHTML = '';
 stickerCatalog.forEach(function(st) {
 const isOpen = unlockedStickers.indexOf(st.id) !== -1;
 const div = document.createElement('div');
 div.className = 'sticker-item ' + (isOpen ? 'unlocked' : 'locked');
-div.innerHTML = '' + st.icon + '' + (isOpen ? st.name : 'Terkunci') + '';
+div.innerHTML = '<span class="sticker-emoji">' + st.icon + '</span><span class="sticker-name">' + (isOpen ? st.name : 'Terkunci') + '</span>';
 grid.appendChild(div);
 });
 document.getElementById('startScreen').classList.add('hidden');
 document.getElementById('stickerScreen').classList.remove('hidden');
 });
 document.getElementById('openBoardBtn').addEventListener('click', function() {
-playTone([600], 'triangle', 0.04);
-renderLeaderboard();
+playTone([600], 'triangle', 0.04); renderLeaderboard();
 document.getElementById('startScreen').classList.add('hidden');
 document.getElementById('boardScreen').classList.remove('hidden');
 });
-document.getElementById('closeBoardBtn').addEventListener('click', backToMenu);
 document.getElementById('clearBoardBtn').addEventListener('click', function() {
 if (confirm('Hapus semua riwayat nilai di Papan Skor?')) {
-leaderboard = [];
-localStorage.removeItem('mathKidLeaderboard');
-document.getElementById('boardCountTag').textContent = '0';
-renderLeaderboard();
+leaderboard = []; localStorage.removeItem('mathKidLeaderboard');
+document.getElementById('boardCountTag').textContent = '0'; renderLeaderboard();
 }
 });
+document.getElementById('startGameBtn').addEventListener('click', function() { vsRole = 'SOLO'; beginPlaySession(); });
+document.getElementById('playAgainBtn').addEventListener('click', function() { if (vsRole === 'SOLO') beginPlaySession(); else backToMenu(); });
+document.getElementById('closeBoardBtn').addEventListener('click', backToMenu);
 document.getElementById('closeStickersBtn').addEventListener('click', backToMenu);
-document.getElementById('startGameBtn').addEventListener('click', startGame);
-document.getElementById('playAgainBtn').addEventListener('click', startGame);
+document.getElementById('cancelVsBtn').addEventListener('click', backToMenu);
 document.getElementById('backToMenuBtn').addEventListener('click', backToMenu);
 document.getElementById('homeBtn').addEventListener('click', backToMenu);
 document.getElementById('repeatAudioBtn').addEventListener('click', function() { speakText(currentStorySpoken); });
@@ -849,27 +954,25 @@ const teks = '🌟 Rapor Belajar Matematika 🌟%0A' +
 'Nama: ' + nama + ' ' + playerAvatar + '%0A' +
 'Benar: ' + firstTryCorrectCount + ' dari ' + totalQuestions + ' soal%0A' +
 'Nilai: ' + nilai + ' (Skor: ' + score + ' poin)';
-window.open('https://wa.me' + teks, '_blank');
+
+ window.open('https://' + 'wa.me/?text=' + teks, '_blank');
+  
 });
 document.getElementById('bgmToggle').addEventListener('click', function(e) {
-bgmEnabled = !bgmEnabled;
-e.target.textContent = bgmEnabled ? '🎵' : '🔇';
+bgmEnabled = !bgmEnabled; e.target.textContent = bgmEnabled ? '🎵' : '🔇';
 e.target.classList.toggle('active-audio', bgmEnabled);
 if (bgmEnabled) { initAudio(); startBGM(); }
 });
 document.getElementById('sfxToggle').addEventListener('click', function(e) {
-sfxEnabled = !sfxEnabled;
-e.target.textContent = sfxEnabled ? '🔊' : '🔇';
+sfxEnabled = !sfxEnabled; e.target.textContent = sfxEnabled ? '🔊' : '🔇';
 e.target.classList.toggle('active-audio', sfxEnabled);
 });
 document.getElementById('ttsToggle').addEventListener('click', function(e) {
-ttsEnabled = !ttsEnabled;
-e.target.classList.toggle('active-audio', ttsEnabled);
+ttsEnabled = !ttsEnabled; e.target.classList.toggle('active-audio', ttsEnabled);
 if (ttsEnabled) speakText('Suara pembaca aktif!');
 else if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 });
-
-
+    
   </script>
 </body>
 </html>
