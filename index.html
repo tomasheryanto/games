@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>Petualangan Matematika Buah 🍎</title>
- <link href="https://googleapis.com" rel="stylesheet">
+  <link href="https://googleapis.com" rel="stylesheet">
   <style>
     :root {
       --bg-gradient: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
@@ -13,6 +13,8 @@
       --primary-shadow: #d64545;
       --secondary: #4ecdc4;
       --secondary-shadow: #35a79f;
+      --purple: #a29bfe;
+      --purple-shadow: #6c5ce7;
       --text-dark: #2d3436;
       --text-muted: #636e72;
       --success: #2ecc71;
@@ -20,324 +22,81 @@
       --danger: #ff7675;
       --danger-shadow: #d63031;
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    body {
-      font-family: 'Nunito', sans-serif;
-      background: var(--bg-gradient);
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 12px;
-      color: var(--text-dark);
-    }
-
-    .game-container {
-      background: var(--card-bg);
-      width: 100%;
-      max-width: 680px;
-      border-radius: 28px;
-      padding: 22px 18px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
-      border: 5px solid #fff;
-    }
-
-    .top-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 16px;
-      gap: 8px;
-    }
-
-    .title-badge {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.25rem;
-      color: #ff6b6b;
-    }
-
-    .controls-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .score-pill {
-      background: #fff3cd;
-      border: 3px solid #ffe66d;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1rem;
-      color: #b7791f;
-    }
-
-    .sound-btn {
-      background: #e2e8f0;
-      border: none;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      font-size: 1.15rem;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .op-selector {
-      display: flex;
-      justify-content: center;
-      gap: 6px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
-
-    .op-btn {
-      font-family: 'Fredoka', sans-serif;
-      border: none;
-      padding: 8px 12px;
-      border-radius: 14px;
-      font-size: 0.9rem;
-      cursor: pointer;
-      background: #f1f5f9;
-      color: var(--text-muted);
-      transition: all 0.15s ease;
-    }
-
-    .op-btn.active {
-      background: var(--secondary);
-      color: white;
-      box-shadow: 0 4px 0 var(--secondary-shadow);
-      transform: translateY(-2px);
-    }
-
-    .quest-box {
-      background: #f8fafc;
-      border: 3px dashed #cbd5e1;
-      border-radius: 20px;
-      padding: 16px;
-      margin-bottom: 16px;
-      text-align: center;
-    }
-
-    .quest-label {
-      display: inline-block;
-      background: #e0f2fe;
-      color: #0284c7;
-      font-weight: 800;
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    .quest-story {
-      font-size: 1.12rem;
-      line-height: 1.45;
-      font-weight: 700;
-    }
-
-    .visual-stage {
-      background: #fffbeb;
-      border: 3px solid #fef08a;
-      border-radius: 20px;
-      padding: 14px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .fruit-equation {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      width: 100%;
-    }
-
-    .fruit-group {
-      background: #ffffff;
-      border: 2px solid #fde047;
-      border-radius: 14px;
-      padding: 8px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      align-items: center;
-      gap: 5px;
-      max-width: 230px;
-      min-height: 52px;
-    }
-
-    .fruit-icon {
-      font-size: 1.55rem;
-      line-height: 1;
-    }
-
-    .fruit-icon.crossed {
-      opacity: 0.35;
-      filter: grayscale(60%);
-    }
-
-    .math-operator {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.7rem;
-      color: var(--primary);
-      background: #ffe4e6;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .equation-hint {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.1rem;
-      color: #854d0e;
-      background: #fef9c3;
-      padding: 4px 14px;
-      border-radius: 12px;
-    }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-
-    .option-card {
-      font-family: 'Fredoka', sans-serif;
-      background: #ffffff;
-      border: 3px solid #e2e8f0;
-      box-shadow: 0 5px 0 #cbd5e1;
-      border-radius: 18px;
-      padding: 12px 8px;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-      touch-action: manipulation;
-    }
-
-    .option-card:active:not(:disabled) {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 #cbd5e1;
-    }
-
-    .option-number {
-      font-size: 1.85rem;
-      color: var(--text-dark);
-    }
-
-    .option-fruits {
-      font-size: 1rem;
-      letter-spacing: 1px;
-      min-height: 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-    }
-
-    .option-card.correct {
-      background: #dcfce7;
-      border-color: var(--success);
-      box-shadow: 0 5px 0 var(--success-shadow);
-    }
-
-    .option-card.wrong {
-      background: #fee2e2;
-      border-color: var(--danger);
-      box-shadow: 0 5px 0 var(--danger-shadow);
-      animation: shake 0.35s ease;
-    }
-
-    .feedback-area {
-      min-height: 70px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      text-align: center;
-    }
-
-    .feedback-message {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
-      padding: 12px 16px;
-      border-radius: 16px;
-      width: 100%;
-      display: none;
-    }
-
-    .feedback-message.show-success {
-      display: block;
-      background: #dcfce7;
-      color: #166534;
-      border: 3px solid #86efac;
-    }
-
-    .feedback-message.show-error {
-      display: block;
-      background: #fee2e2;
-      color: #991b1b;
-      border: 3px solid #fca5a5;
-    }
-
-    .next-btn {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.15rem;
-      background: var(--primary);
-      color: white;
-      border: none;
-      padding: 14px 28px;
-      border-radius: 999px;
-      box-shadow: 0 5px 0 var(--primary-shadow);
-      cursor: pointer;
-      display: none;
-      touch-action: manipulation;
-    }
-
-    .next-btn:active {
-      transform: translateY(4px);
-      box-shadow: 0 1px 0 var(--primary-shadow);
-    }
-
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-6px); }
-      50% { transform: translateX(6px); }
-      75% { transform: translateX(-4px); }
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body { font-family: 'Nunito', sans-serif; background: var(--bg-gradient); min-height: 100vh; display: flex; justify-content: center; align-items: center; padding: 12px; color: var(--text-dark); }
+    .game-container { background: var(--card-bg); width: 100%; max-width: 720px; border-radius: 28px; padding: 20px 16px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12); border: 5px solid #fff; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; }
+    .title-badge { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; color: #ff6b6b; }
+    .controls-right { display: flex; align-items: center; gap: 6px; }
+    .score-pill { background: #fff3cd; border: 3px solid #ffe66d; padding: 4px 12px; border-radius: 999px; font-family: 'Fredoka', sans-serif; font-size: 0.95rem; color: #b7791f; }
+    .icon-btn { background: #e2e8f0; border: none; width: 38px; height: 38px; border-radius: 50%; font-size: 1.1rem; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+    .icon-btn.active-audio { background: #fef08a; border: 2px solid #eab308; }
+    .settings-row { display: flex; justify-content: center; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; }
+    .pill-group { display: flex; background: #f1f5f9; padding: 4px; border-radius: 14px; gap: 4px; }
+    .seg-btn { font-family: 'Fredoka', sans-serif; border: none; padding: 6px 10px; border-radius: 10px; font-size: 0.82rem; cursor: pointer; background: transparent; color: var(--text-muted); }
+    .seg-btn.active { background: var(--purple); color: white; box-shadow: 0 2px 0 var(--purple-shadow); }
+    .op-selector { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+    .op-btn { font-family: 'Fredoka', sans-serif; border: none; padding: 7px 11px; border-radius: 14px; font-size: 0.85rem; cursor: pointer; background: #f1f5f9; color: var(--text-muted); transition: all 0.15s ease; }
+    .op-btn.active { background: var(--secondary); color: white; box-shadow: 0 3px 0 var(--secondary-shadow); transform: translateY(-1px); }
+    .quest-box { background: #f8fafc; border: 3px dashed #cbd5e1; border-radius: 20px; padding: 14px; margin-bottom: 14px; text-align: center; }
+    .quest-label { display: inline-block; background: #e0f2fe; color: #0284c7; font-weight: 800; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 1px; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px; }
+    .quest-story { font-size: 1.08rem; line-height: 1.45; font-weight: 700; }
+    .visual-stage { background: #fffbeb; border: 3px solid #fef08a; border-radius: 20px; padding: 14px; margin-bottom: 16px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .fruit-equation { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 10px; width: 100%; }
+    .fruit-group { background: #ffffff; border: 2px solid #fde047; border-radius: 14px; padding: 8px 12px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 5px; max-width: 230px; min-height: 50px; }
+    .fruit-icon { font-size: 1.5rem; line-height: 1; }
+    .fruit-icon.crossed { opacity: 0.35; filter: grayscale(60%); }
+    .math-operator { font-family: 'Fredoka', sans-serif; font-size: 1.6rem; color: var(--primary); background: #ffe4e6; width: 38px; height: 38px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+    .equation-hint { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: #854d0e; background: #fef9c3; padding: 4px 14px; border-radius: 12px; }
+    .vertical-math-card { background: #ffffff; border: 3px solid #cbd5e1; border-radius: 18px; padding: 16px 28px; font-family: 'Fredoka', sans-serif; display: inline-flex; flex-direction: column; align-items: flex-end; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.05); }
+    .carry-row { display: flex; gap: 14px; margin-bottom: 4px; padding-right: 18px; }
+    .carry-box { width: 28px; height: 28px; border: 2px dashed #94a3b8; border-radius: 8px; text-align: center; font-family: 'Fredoka', sans-serif; font-size: 0.95rem; color: #0284c7; background: #f0f9ff; user-select: text; }
+    .v-row { font-size: 2.3rem; letter-spacing: 12px; line-height: 1.25; color: var(--text-dark); padding-right: 6px; }
+    .v-line-wrap { display: flex; align-items: center; width: 100%; margin-top: 4px; }
+    .v-line { flex: 1; height: 4px; background: var(--text-dark); border-radius: 4px; }
+    .v-op { font-size: 1.8rem; color: var(--primary); margin-left: 8px; line-height: 1; }
+    .v-qmark { font-size: 2rem; color: #94a3b8; letter-spacing: 12px; padding-right: 14px; margin-top: 4px; }
+    .options-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px; }
+    .option-card { font-family: 'Fredoka', sans-serif; background: #ffffff; border: 3px solid #e2e8f0; box-shadow: 0 5px 0 #cbd5e1; border-radius: 18px; padding: 12px 8px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; touch-action: manipulation; }
+    .option-card:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 1px 0 #cbd5e1; }
+    .option-number { font-size: 1.8rem; color: var(--text-dark); }
+    .option-fruits { font-size: 0.95rem; letter-spacing: 1px; min-height: 18px; display: flex; flex-wrap: wrap; justify-content: center; }
+    .option-card.correct { background: #dcfce7; border-color: var(--success); box-shadow: 0 5px 0 var(--success-shadow); }
+    .option-card.wrong { background: #fee2e2; border-color: var(--danger); box-shadow: 0 5px 0 var(--danger-shadow); animation: shake 0.35s ease; }
+    .essay-box { display: none; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 14px; }
+    .essay-input-row { display: flex; gap: 10px; justify-content: center; width: 100%; }
+    .essay-input { font-family: 'Fredoka', sans-serif; font-size: 2rem; text-align: center; width: 150px; padding: 10px; border: 4px solid var(--secondary); border-radius: 18px; outline: none; color: var(--text-dark); user-select: text; }
+    .essay-submit { font-family: 'Fredoka', sans-serif; font-size: 1.2rem; background: var(--secondary); color: white; border: none; padding: 0 24px; border-radius: 18px; box-shadow: 0 5px 0 var(--secondary-shadow); cursor: pointer; }
+    .essay-submit:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--secondary-shadow); }
+    .feedback-area { min-height: 68px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; }
+    .feedback-message { font-family: 'Fredoka', sans-serif; font-size: 1.12rem; padding: 12px 16px; border-radius: 16px; width: 100%; display: none; }
+    .feedback-message.show-success { display: block; background: #dcfce7; color: #166534; border: 3px solid #86efac; }
+    .feedback-message.show-error { display: block; background: #fee2e2; color: #991b1b; border: 3px solid #fca5a5; }
+    .next-btn { font-family: 'Fredoka', sans-serif; font-size: 1.15rem; background: var(--primary); color: white; border: none; padding: 13px 28px; border-radius: 999px; box-shadow: 0 5px 0 var(--primary-shadow); cursor: pointer; display: none; touch-action: manipulation; }
+    .next-btn:active { transform: translateY(4px); box-shadow: 0 1px 0 var(--primary-shadow); }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 50% { transform: translateX(6px); } 75% { transform: translateX(-4px); } }
   </style>
 </head>
 <body>
-
   <div class="game-container">
     <div class="top-bar">
       <div class="title-badge">🌈 Petualangan Buah</div>
       <div class="controls-right">
         <div class="score-pill">⭐ <span id="score">0</span></div>
-        <button class="sound-btn" id="soundToggle" title="Suara">🔊</button>
+        <button class="icon-btn active-audio" id="bgmToggle" title="Musik Latar">🎵</button>
+        <button class="icon-btn active-audio" id="sfxToggle" title="Efek Suara">🔊</button>
+      </div>
+    </div>
+
+    <div class="settings-row">
+      <div class="pill-group" id="diffGroup">
+        <button class="seg-btn active" data-diff="easy">🐣 Mudah</button>
+        <button class="seg-btn" data-diff="medium">🚀 Sedang</button>
+        <button class="seg-btn" data-diff="hard">👑 Sulit</button>
+      </div>
+      <div class="pill-group" id="typeGroup">
+        <button class="seg-btn active" data-type="choice">🔘 Pilihan Ganda</button>
+        <button class="seg-btn" data-type="essay">✍️ Esai</button>
       </div>
     </div>
 
@@ -347,10 +106,11 @@
       <button class="op-btn" data-op="-">➖ Kurang</button>
       <button class="op-btn" data-op="×">✖️ Kali</button>
       <button class="op-btn" data-op="÷">➗ Bagi</button>
+      <button class="op-btn" data-op="V+">⬇️ Tambah Bersusun</button>
+      <button class="op-btn" data-op="V-">⬇️ Kurang Bersusun</button>
     </div>
-
     <div class="quest-box">
-      <div class="quest-label" id="questBadge">Quest Cerita #1</div>
+      <div class="quest-label" id="questBadge">Quest #1</div>
       <div class="quest-story" id="questStory">Memuat cerita...</div>
     </div>
 
@@ -361,13 +121,20 @@
 
     <div class="options-grid" id="optionsGrid"></div>
 
+    <div class="essay-box" id="essayBox">
+      <div class="essay-input-row">
+        <input type="number" inputmode="numeric" class="essay-input" id="essayInput" placeholder="?" />
+        <button class="essay-submit" id="essaySubmit">Jawab ✅</button>
+      </div>
+    </div>
+
     <div class="feedback-area">
       <div class="feedback-message" id="feedbackMsg"></div>
       <button class="next-btn" id="nextBtn">Soal Berikutnya ➡️</button>
     </div>
   </div>
 
-  <script>
+ <script>
     const fruits = [
       { icon: '🍎', name: 'apel' },
       { icon: '🍌', name: 'pisang' },
@@ -381,12 +148,27 @@
 
     const characters = ['Budi', 'Siti', 'Rani', 'Doni', 'Kiki', 'Milo', 'Lala', 'Toby'];
 
+   const worksheetAddSamples = [[23, 58], [43, 57], [46, 86], [15, 57], [36, 68], [24, 38], [24, 67], [26, 77], [52, 39], [35, 17], [46, 27], [45, 26], [24, 56], [34, 28], [14, 58], [56, 26]];
     let score = 0;
     let questNumber = 1;
     let selectedMode = 'ALL';
+    let difficulty = 'easy';
+    let answerType = 'choice';
     let currentAnswer = 0;
-    let soundEnabled = true;
+    let isAnswered = false;
+
+    let sfxEnabled = true;
+    let bgmEnabled = true;
     let audioCtx = null;
+    let bgmTimer = null;
+    let bgmStep = 0;
+
+    const bgmMelody = [
+      523.25, 659.25, 783.99, 659.25,
+      880.00, 783.99, 659.25, 587.33,
+      523.25, 587.33, 659.25, 783.99,
+      659.25, 523.25, 587.33, 523.25
+    ];
 
     function initAudio() {
       if (!audioCtx) {
@@ -395,10 +177,47 @@
       if (audioCtx.state === 'suspended') {
         audioCtx.resume();
       }
+      if (bgmEnabled && !bgmTimer) {
+        startBGM();
+      }
+    }
+
+    function startBGM() {
+      if (bgmTimer) clearInterval(bgmTimer);
+      bgmTimer = setInterval(function() {
+        if (!bgmEnabled || !audioCtx || audioCtx.state !== 'running') return;
+        const freq = bgmMelody[bgmStep % bgmMelody.length];
+        bgmStep++;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime);
+        osc.stop(audioCtx.currentTime + 0.36);
+      }, 420);
+    }
+
+    function playClickSound() {
+      if (!sfxEnabled) return;
+      initAudio();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(600, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.08);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(audioCtx.currentTime);
+      osc.stop(audioCtx.currentTime + 0.09);
     }
 
     function playWinSound() {
-      if (!soundEnabled) return;
+      if (!sfxEnabled) return;
       initAudio();
       const notes = [523.25, 659.25, 783.99, 1046.50];
       notes.forEach(function(freq, idx) {
@@ -416,7 +235,7 @@
     }
 
     function playLoseSound() {
-      if (!soundEnabled) return;
+      if (!sfxEnabled) return;
       initAudio();
       const notes = [329.63, 261.63];
       notes.forEach(function(freq, idx) {
@@ -443,6 +262,9 @@
 
     function renderFruitIcons(icon, count, crossedCount) {
       crossedCount = crossedCount || 0;
+      if (count > 15) {
+        return '<span style="font-family:Fredoka,sans-serif;font-size:1.3rem;">' + icon + ' × ' + count + '</span>';
+      }
       let html = '';
       for (let i = 0; i < count; i++) {
         const isCrossed = i >= (count - crossedCount);
@@ -452,130 +274,242 @@
       return html;
     }
 
+    function buildVerticalCard(topNum, bottomNum, symbol) {
+      return (
+        '<div class="vertical-math-card">' +
+          '<div class="carry-row">' +
+            '<input type="text" maxlength="1" class="carry-box" placeholder="·">' +
+          '</div>' +
+          '<div class="v-row">' + topNum + '</div>' +
+          '<div class="v-row">' + bottomNum + '</div>' +
+          '<div class="v-line-wrap">' +
+            '<div class="v-line"></div>' +
+            '<div class="v-op">' + symbol + '</div>' +
+          '</div>' +
+          '<div class="v-qmark">?</div>' +
+        '</div>'
+      );
+    }
+
     function generateQuestion() {
-      const ops = ['+', '-', '×', '÷'];
+      isAnswered = false;
+      const ops = ['+', '-', '×', '÷', 'V+', 'V-'];
       const op = selectedMode === 'ALL' ? pickRandom(ops) : selectedMode;
       const fruit = pickRandom(fruits);
       const char1 = pickRandom(characters);
       const char2 = pickRandom(characters.filter(function(c) { return c !== char1; }));
 
       let a, b, answer, storyText, visualHTML, hintText;
+      const isVertical = (op === 'V+' || op === 'V-');
 
       if (op === '+') {
-        a = randInt(1, 8);
-        b = randInt(1, 8);
+        const max = difficulty === 'easy' ? 8 : (difficulty === 'medium' ? 15 : 30);
+        a = randInt(1, max);
+        b = randInt(1, max);
         answer = a + b;
         storyText = char1 + ' memetik <b>' + a + ' ' + fruit.name + '</b> di kebun, lalu ' + char2 + ' memberinya <b>' + b + ' ' + fruit.name + '</b> lagi. Berapa jumlah semua ' + fruit.name + ' ' + char1 + ' sekarang?';
         visualHTML = '<div class="fruit-group">' + renderFruitIcons(fruit.icon, a, 0) + '</div><div class="math-operator">+</div><div class="fruit-group">' + renderFruitIcons(fruit.icon, b, 0) + '</div>';
         hintText = a + ' + ' + b + ' = ?';
       } else if (op === '-') {
-        a = randInt(4, 12);
+        const max = difficulty === 'easy' ? 10 : (difficulty === 'medium' ? 20 : 40);
+        a = randInt(4, max);
         b = randInt(1, a - 1);
         answer = a - b;
         storyText = char1 + ' punya <b>' + a + ' ' + fruit.name + '</b> segar di keranjang. Lalu ' + b + ' ' + fruit.name + ' dimakan bersama ' + char2 + '. Berapa sisa ' + fruit.name + ' ' + char1 + '?';
         visualHTML = '<div class="fruit-group">' + renderFruitIcons(fruit.icon, a, b) + '</div><div class="math-operator">-</div><div class="fruit-group">' + renderFruitIcons(fruit.icon, b, 0) + '</div>';
         hintText = a + ' - ' + b + ' = ?';
       } else if (op === '×') {
-        a = randInt(2, 5);
-        b = randInt(2, 4);
+        const maxA = difficulty === 'easy' ? 4 : (difficulty === 'medium' ? 6 : 9);
+        const maxB = difficulty === 'easy' ? 3 : (difficulty === 'medium' ? 5 : 8);
+        a = randInt(2, maxA);
+        b = randInt(2, maxB);
         answer = a * b;
         storyText = 'Ada <b>' + a + ' piring</b> di atas meja. Setiap piring berisi <b>' + b + ' ' + fruit.name + '</b>. Berapa total semua ' + fruit.name + ' di meja?';
         let groups = '';
-        for (let i = 0; i < a; i++) {
+        for (let i = 0; i < Math.min(a, 6); i++) {
           groups += '<div class="fruit-group">' + renderFruitIcons(fruit.icon, b, 0) + '</div>';
         }
         visualHTML = groups;
         hintText = a + ' kelompok × ' + b + ' buah = ?';
-      } else {
-        b = randInt(2, 4);
-        answer = randInt(2, 5);
+      } else if (op === '÷') {
+        const maxB = difficulty === 'easy' ? 3 : (difficulty === 'medium' ? 5 : 8);
+        const maxAns = difficulty === 'easy' ? 4 : (difficulty === 'medium' ? 6 : 9);
+        b = randInt(2, maxB);
+        answer = randInt(2, maxAns);
         a = b * answer;
         storyText = char1 + ' memiliki <b>' + a + ' ' + fruit.name + '</b> dan ingin membaginya sama rata ke dalam <b>' + b + ' keranjang</b>. Berapa ' + fruit.name + ' di setiap keranjang?';
         visualHTML = '<div class="fruit-group">' + renderFruitIcons(fruit.icon, a, 0) + '</div><div class="math-operator">÷</div><div class="fruit-group" style="font-family:Fredoka,sans-serif;font-size:1.05rem;color:#0284c7;">🧺 ' + b + ' Keranjang</div>';
         hintText = a + ' ÷ ' + b + ' = ?';
-      }
-
-      currentAnswer = answer;
-
-      document.getElementById('questBadge').textContent = 'Quest Cerita #' + questNumber;
-      document.getElementById('questStory').innerHTML = storyText;
-      document.getElementById('fruitEquation').innerHTML = visualHTML;
-      document.getElementById('equationHint').textContent = hintText;
-
-      const feedbackEl = document.getElementById('feedbackMsg');
-      feedbackEl.className = 'feedback-message';
-      feedbackEl.textContent = '';
-      document.getElementById('nextBtn').style.display = 'none';
-
-      const choices = new Set([answer]);
-      while (choices.size < 4) {
-        const offset = randInt(-3, 4);
-        const candidate = answer + offset;
-        if (candidate > 0 && candidate !== answer) {
-          choices.add(candidate);
+      } else if (op === 'V+') {
+        if (difficulty === 'easy') {
+          a = randInt(11, 44);
+          b = randInt(11, 44);
+        } else if (difficulty === 'medium') {
+          const pair = pickRandom(worksheetAddSamples);
+          a = pair[0];
+          b = pair[1];
+        } else {
+          a = randInt(125, 489);
+          b = randInt(118, 495);
         }
-      }
-
-      const shuffledChoices = Array.from(choices).sort(function() { return Math.random() - 0.5; });
-      const optionsGrid = document.getElementById('optionsGrid');
-      optionsGrid.innerHTML = '';
-
-      shuffledChoices.forEach(function(num) {
-        const btn = document.createElement('button');
-        btn.className = 'option-card';
-        const miniFruits = num <= 10 ? fruit.icon.repeat(num) : fruit.icon + ' × ' + num;
-        btn.innerHTML = '<span class="option-number">' + num + '</span><span class="option-fruits">' + miniFruits + '</span>';
-        btn.onclick = function() { checkAnswer(num, btn); };
-        optionsGrid.appendChild(btn);
-      });
-    }
-
-    function checkAnswer(selected, btnElement) {
-      const feedbackEl = document.getElementById('feedbackMsg');
-      const allButtons = document.querySelectorAll('.option-card');
-
-      if (selected === currentAnswer) {
-        playWinSound();
-        btnElement.classList.add('correct');
-        allButtons.forEach(function(b) { b.disabled = true; });
-
-        score += 10;
-        document.getElementById('score').textContent = score;
-
-        feedbackEl.textContent = 'Yeh... Selamat kamu benar menjawab nya 🎉';
-        feedbackEl.className = 'feedback-message show-success';
-        document.getElementById('nextBtn').style.display = 'inline-block';
+        answer = a + b;
+        storyText = 'Hitung <b>Penjumlahan Bersusun</b> berikut ini! Jumlahkan dari angka satuan (sebelah kanan) terlebih dahulu.';
+        visualHTML = buildVerticalCard(a, b, '+');
+        hintText = 'Kotak biru putus-putus di atas bisa diisi angka simpanan!';
       } else {
-        playLoseSound();
-        btnElement.classList.add('wrong');
-        btnElement.disabled = true;
+        if (difficulty === 'easy') {
+          a = randInt(25, 89);
+          b = randInt(11, a - 5);
+        } else if (difficulty === 'medium') {
+          a = randInt(41, 95);
+b = randInt(16, a - 12);
+} else {
+a = randInt(250, 890);
+b = randInt(125, a - 55);
+}
+answer = a - b;
+storyText = 'Hitung Pengurangan Bersusun berikut ini! Kurangkan dari angka satuan (sebelah kanan) terlebih dahulu.';
+visualHTML = buildVerticalCard(a, b, '-');
+hintText = 'Kotak biru putus-putus di atas bisa dipakai untuk mencatat pinjaman!';
+}
+currentAnswer = answer;
+document.getElementById('questBadge').textContent = 'Quest #' + questNumber + ' • Level ' + (difficulty === 'easy' ? 'Mudah' : (difficulty === 'medium' ? 'Sedang' : 'Sulit'));
+document.getElementById('questStory').innerHTML = storyText;
+document.getElementById('fruitEquation').innerHTML = visualHTML;
+document.getElementById('equationHint').textContent = hintText;
+const feedbackEl = document.getElementById('feedbackMsg');
+feedbackEl.className = 'feedback-message';
+feedbackEl.textContent = '';
+document.getElementById('nextBtn').style.display = 'none';
+const optionsGrid = document.getElementById('optionsGrid');
+const essayBox = document.getElementById('essayBox');
+const essayInput = document.getElementById('essayInput');
+if (answerType === 'choice') {
+optionsGrid.style.display = 'grid';
+essayBox.style.display = 'none';
+const choices = new Set([answer]);
+while (choices.size < 4) {
+const spread = answer > 30 ? 12 : 4;
+const offset = randInt(-spread, spread);
+const candidate = answer + offset;
+if (candidate > 0 && candidate !== answer) {
+choices.add(candidate);
+}
+}
+const shuffledChoices = Array.from(choices).sort(function() { return Math.random() - 0.5; });
+optionsGrid.innerHTML = '';
+shuffledChoices.forEach(function(num) {
+const btn = document.createElement('button');
+btn.className = 'option-card';
+const showFruits = !isVertical && num <= 10;
+const miniFruits = showFruits ? fruit.icon.repeat(num) : (isVertical ? '✨' : fruit.icon + ' × ' + num);
+        btn.innerHTML = '<span class="option-number">' + num + '</span><span class="option-fruits">' + miniFruits + '</span>';
+btn.onclick = function() { checkAnswer(num, btn); };
+optionsGrid.appendChild(btn);
+});
+} else {
+optionsGrid.style.display = 'none';
+essayBox.style.display = 'flex';
+essayInput.value = '';
+essayInput.disabled = false;
+document.getElementById('essaySubmit').disabled = false;
+setTimeout(function() { essayInput.focus(); }, 100);
+}
+}
+function checkAnswer(selected, btnElement) {
+if (isAnswered) return;
+const feedbackEl = document.getElementById('feedbackMsg');
+const allButtons = document.querySelectorAll('.option-card');
+if (selected === currentAnswer) {
+isAnswered = true;
+playWinSound();
+if (btnElement) btnElement.classList.add('correct');
+allButtons.forEach(function(b) { b.disabled = true; });
+document.getElementById('essayInput').disabled = true;
+document.getElementById('essaySubmit').disabled = true;
+score += (difficulty === 'easy' ? 10 : (difficulty === 'medium' ? 15 : 20));
+document.getElementById('score').textContent = score;
+feedbackEl.textContent = 'Yeh... Selamat kamu benar menjawab nya 🎉';
+feedbackEl.className = 'feedback-message show-success';
+document.getElementById('nextBtn').style.display = 'inline-block';
+} else {
+playLoseSound();
+if (btnElement) {
+btnElement.classList.add('wrong');
+btnElement.disabled = true;
+}
+feedbackEl.textContent = 'Yah... Jawaban kamu salah, coba lagi ya...';
+feedbackEl.className = 'feedback-message show-error';
+}
+}
+document.body.addEventListener('pointerdown', function() {
+initAudio();
+}, { once: true });
+document.getElementById('nextBtn').addEventListener('click', function() {
+playClickSound();
+questNumber++;
+generateQuestion();
+});
+document.getElementById('essaySubmit').addEventListener('click', function() {
+const val = parseInt(document.getElementById('essayInput').value, 10);
+if (!isNaN(val)) {
+checkAnswer(val, null);
+}
+});
+document.getElementById('essayInput').addEventListener('keydown', function(e) {
+if (e.key === 'Enter') {
+const val = parseInt(e.target.value, 10);
+if (!isNaN(val)) {
+checkAnswer(val, null);
+}
+}
+});
+document.getElementById('bgmToggle').addEventListener('click', function(e) {
+bgmEnabled = !bgmEnabled;
+e.target.textContent = bgmEnabled ? '🎵' : '🔇';
+e.target.classList.toggle('active-audio', bgmEnabled);
+if (bgmEnabled) {
+initAudio();
+startBGM();
+}
+});
+document.getElementById('sfxToggle').addEventListener('click', function(e) {
+sfxEnabled = !sfxEnabled;
+e.target.textContent = sfxEnabled ? '🔊' : '🔇';
+e.target.classList.toggle('active-audio', sfxEnabled);
+if (sfxEnabled) playClickSound();
+});
+document.querySelectorAll('#diffGroup .seg-btn').forEach(function(btn) {
+btn.addEventListener('click', function() {
+playClickSound();
+document.querySelectorAll('#diffGroup .seg-btn').forEach(function(b) { b.classList.remove('active'); });
+btn.classList.add('active');
+difficulty = btn.dataset.diff;
+generateQuestion();
+});
+});
+document.querySelectorAll('#typeGroup .seg-btn').forEach(function(btn) {
+btn.addEventListener('click', function() {
+playClickSound();
+document.querySelectorAll('#typeGroup .seg-btn').forEach(function(b) { b.classList.remove('active'); });
+btn.classList.add('active');
+answerType = btn.dataset.type;
+generateQuestion();
+});
+});
+document.querySelectorAll('.op-btn').forEach(function(btn) {
+btn.addEventListener('click', function() {
+playClickSound();
+document.querySelectorAll('.op-btn').forEach(function(b) { b.classList.remove('active'); });
+btn.classList.add('active');
+selectedMode = btn.dataset.op;
+generateQuestion();
+});
+});
+generateQuestion();
 
-        feedbackEl.textContent = 'Yah... Jawaban kamu salah, coba lagi ya...';
-        feedbackEl.className = 'feedback-message show-error';
-      }
-    }
 
-    document.getElementById('nextBtn').addEventListener('click', function() {
-      questNumber++;
-      generateQuestion();
-    });
 
-    document.getElementById('soundToggle').addEventListener('click', function(e) {
-      soundEnabled = !soundEnabled;
-      e.target.textContent = soundEnabled ? '🔊' : '🔇';
-      if (soundEnabled) initAudio();
-    });
-
-    document.querySelectorAll('.op-btn').forEach(function(btn) {
-      btn.addEventListener('click', function() {
-        document.querySelectorAll('.op-btn').forEach(function(b) { b.classList.remove('active'); });
-        btn.classList.add('active');
-        selectedMode = btn.dataset.op;
-        generateQuestion();
-      });
-    });
-
-    generateQuestion();
   </script>
 </body>
 </html>
